@@ -1,0 +1,11 @@
+{
+  "spike": "0g-storage",
+  "purpose": "Phase 0 smoke test of @0gfoundation/0g-ts-sdk@1.2.8 file upload under Bun",
+  "agent": "spike",
+  "timestamp_marker": "phase-0",
+  "data": {
+    "decision": "BUY",
+    "confidence": 0.72,
+    "reasoning": "synthetic spike payload — discard"
+  }
+}
