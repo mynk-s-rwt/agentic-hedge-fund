@@ -59,6 +59,35 @@ Per the bounty's "specific and actionable" criterion, every bullet below cites: 
 
 ---
 
+## Bun + 0G SDK Compatibility
+
+**Decision (Phase 0, Plan 02):** Deferred — both spikes exited at credential guards before any SDK call reached the Bun runtime. No native-binding errors were observed during module load.
+
+**What was tried:**
+- `bun run spike:compute` — `@0glabs/0g-serving-broker@0.7.8` imported; script exited at `[FAIL] OG_BROKER_PRIVATE_KEY missing` before any SDK call. No `.node` binding errors, no segfaults, no `Cannot find module 'fs'`.
+- `bun run spike:storage` — `@0gfoundation/0g-ts-sdk@1.2.8` imported; script exited at `[FAIL] OG_STORAGE_PRIVATE_KEY (or OG_BROKER_PRIVATE_KEY) missing` before any SDK call. Same — no native binding errors.
+
+**What was expected:** Spikes to run through full SDK call cycle (createZGComputeNetworkBroker → inference call → processResponse; ZgFile.fromFilePath → indexer.upload → KvClient.getValue).
+
+**What happened:** Spikes could not proceed past the credential guard because `.env` had empty placeholder values (`OG_BROKER_PRIVATE_KEY=`, `OG_STORAGE_PRIVATE_KEY=`).
+
+**Bun-vs-Node decision status:** UNRESOLVED — module load passed without native-binding errors, which is a positive signal, but actual SDK runtime calls were not exercised. Decision will be finalized after `.env` is populated with funded testnet keys and spikes are re-run.
+
+**Fallback in place:** `apps/og-sidecar/` scaffold committed (port 9101, 6 HTTP endpoints, Pitfall C mitigation). Phase 1 activates it via `OG_USE_SIDECAR=true` env flag if re-running spikes reveals Bun incompatibility.
+
+**Re-run instructions:**
+```bash
+# 1. Populate .env with funded testnet keys
+# 2. Re-run spikes:
+mkdir -p logs
+bun run spike:compute 2>&1 | tee logs/spike-compute.log
+bun run spike:storage 2>&1 | tee logs/spike-storage.log
+# 3. If both show 0 native-binding errors → Bun-direct path confirmed; ignore sidecar
+# 4. If either crashes with .node / segfault → activate sidecar path, update this section
+```
+
+---
+
 ## Bun + KeeperHub Compatibility
 
 We chose Bun 1.3.x as the runtime. KeeperHub REST is plain `fetch()` — Bun-native. No native bindings, no compatibility issues observed.
