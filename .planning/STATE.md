@@ -8,7 +8,7 @@
 
 **Core Value:** Anyone can open a trade row and understand exactly what the agent saw, what it decided, why, whether it followed risk rules, what quote it received, how execution happened, where it settled, and how the result was broadcast — every link verifiable end-to-end.
 
-**Current Focus:** Phase 0 Wave 1 complete — executing Wave 2 next (`/gsd-execute-phase 0 --wave 2`).
+**Current Focus:** Phase 0 Wave 2 complete — executing Wave 3 next (`/gsd-execute-phase 0 --wave 3`).
 
 **Hackathon:** ETHGlobal OpenAgents 2026 — three load-bearing sponsors (0G Compute + Storage, KeeperHub, Gensyn AXL).
 
@@ -16,11 +16,11 @@
 
 | Field | Value |
 |-------|-------|
-| Phase | Phase 0 (in progress — Wave 1 complete) |
-| Plan | 2/6 plans complete (00-01 ✓, 00-06 ✓) |
-| Status | Wave 1 done — ready for `/gsd-execute-phase 0 --wave 2` |
-| Progress | `[===                 ]` 0/7 phases complete (Wave 1/4 done) |
-| Last action | Wave 1 executed: Bun monorepo skeleton (00-01) + FEEDBACK.md + AXL placeholder (00-06). Typecheck exits 0 across all 7 workspaces. |
+| Phase | Phase 0 (in progress — Waves 1 + 2 complete) |
+| Plan | 4/6 plans complete (00-01 ✓, 00-02 ✓, 00-03 ✓, 00-06 ✓) |
+| Status | Wave 2 done — ready for `/gsd-execute-phase 0 --wave 3` |
+| Progress | `[========            ]` 0/7 phases complete (Waves 1–2/4 done) |
+| Last action | Wave 2 executed: 0G spikes + og-sidecar scaffold (00-02) + KeeperHub REST spike (00-03). 8/8 workspaces typecheck. Spikes deferred pending real API keys in .env. |
 
 ## Phase Overview
 
@@ -43,7 +43,7 @@
 | Hard constraints validated | 10/10 |
 | Plans drafted | 6 |
 | Plans approved | 6 |
-| Plans complete | 2 |
+| Plans complete | 4 |
 
 ## Accumulated Context
 
@@ -114,9 +114,9 @@ None.
 
 | Field | Value |
 |-------|-------|
-| Last command | `/gsd-execute-phase 0 --wave 1` (2026-05-01) |
-| Last context window | Wave 1 execution (plans 00-01, 00-06) |
-| Next command | `/gsd-execute-phase 0 --wave 2` |
+| Last command | `/gsd-execute-phase 0 --wave 2` (2026-05-01) |
+| Last context window | Wave 2 execution (plans 00-02, 00-03) |
+| Next command | `/gsd-execute-phase 0 --wave 3` |
 | Files in active context | PROJECT.md, REQUIREMENTS.md, ROADMAP.md, STATE.md, phases/00-scaffold-sponsor-spikes/, config.json |
 
 ## Files

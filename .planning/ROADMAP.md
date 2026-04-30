@@ -35,8 +35,8 @@
 
 **Plans**: 6 plans across 4 waves
 - [x] 00-01-PLAN.md — Bun monorepo skeleton + workspaces + tsconfig + Sepolia contracts + Zod agents schema (Wave 1, EXEC-06)
-- [ ] 00-02-PLAN.md — 0G Compute + Storage spikes under Bun + og-sidecar Node fallback scaffold (Wave 2, EXEC-06)
-- [ ] 00-03-PLAN.md — KeeperHub REST spike with auth-header negotiation + workflow create/trigger smoke (Wave 2, EXEC-06)
+- [x] 00-02-PLAN.md — 0G Compute + Storage spikes under Bun + og-sidecar Node fallback scaffold (Wave 2, EXEC-06)
+- [x] 00-03-PLAN.md — KeeperHub REST spike with auth-header negotiation + workflow create/trigger smoke (Wave 2, EXEC-06)
 - [ ] 00-04-PLAN.md — Per-agent KeeperHub workflow + Turnkey wallet provisioning, writes config/agents.json (Wave 3, ACCT-03 + EXEC-06)
 - [ ] 00-05-PLAN.md — viem balance reader + verify-phase-0.sh + manual wallet funding checkpoint (Wave 4, ACCT-03)
 - [x] 00-06-PLAN.md — FEEDBACK.md template + tools/axl/README.md placeholder (Wave 1, EXEC-06)
