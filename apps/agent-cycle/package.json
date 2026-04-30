@@ -1,0 +1,16 @@
+{
+  "name": "@prima/agent-cycle",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "bun --hot src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@prima/shared": "workspace:*",
+    "@prima/agent-runtime": "workspace:*",
+    "@prima/adapters": "workspace:*"
+  }
+}

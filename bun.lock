@@ -15,7 +15,63 @@
       "devDependencies": {
         "@biomejs/biome": "^1.9",
         "@types/node": "^22",
+        "bun-types": "^1.3.13",
         "typescript": "^5.7",
+      },
+    },
+    "apps/agent-cycle": {
+      "name": "@prima/agent-cycle",
+      "version": "0.0.0",
+      "dependencies": {
+        "@prima/adapters": "workspace:*",
+        "@prima/agent-runtime": "workspace:*",
+        "@prima/shared": "workspace:*",
+      },
+    },
+    "apps/agent-scalper": {
+      "name": "@prima/agent-scalper",
+      "version": "0.0.0",
+      "dependencies": {
+        "@prima/adapters": "workspace:*",
+        "@prima/agent-runtime": "workspace:*",
+        "@prima/shared": "workspace:*",
+      },
+    },
+    "apps/api": {
+      "name": "@prima/api",
+      "version": "0.0.0",
+      "dependencies": {
+        "@prima/shared": "workspace:*",
+        "hono": "^4.12.16",
+      },
+    },
+    "packages/adapters": {
+      "name": "@prima/adapters",
+      "version": "0.0.0",
+      "dependencies": {
+        "@prima/shared": "workspace:*",
+      },
+    },
+    "packages/agent-runtime": {
+      "name": "@prima/agent-runtime",
+      "version": "0.0.0",
+      "dependencies": {
+        "@prima/adapters": "workspace:*",
+        "@prima/shared": "workspace:*",
+      },
+    },
+    "packages/learning-bus": {
+      "name": "@prima/learning-bus",
+      "version": "0.0.0",
+      "dependencies": {
+        "@prima/shared": "workspace:*",
+      },
+    },
+    "packages/shared": {
+      "name": "@prima/shared",
+      "version": "0.0.0",
+      "dependencies": {
+        "zod": "^3.23",
       },
     },
   },
@@ -122,6 +178,20 @@
 
     "@pnpm/npm-conf": ["@pnpm/npm-conf@3.0.2", "", { "dependencies": { "@pnpm/config.env-replace": "^1.1.0", "@pnpm/network.ca-file": "^1.0.1", "config-chain": "^1.1.11" } }, "sha512-h104Kh26rR8tm+a3Qkc5S4VLYint3FE48as7+/5oCEcKR2idC/pF1G6AhIXKI+eHPJa/3J9i5z0Al47IeGHPkA=="],
 
+    "@prima/adapters": ["@prima/adapters@workspace:packages/adapters"],
+
+    "@prima/agent-cycle": ["@prima/agent-cycle@workspace:apps/agent-cycle"],
+
+    "@prima/agent-runtime": ["@prima/agent-runtime@workspace:packages/agent-runtime"],
+
+    "@prima/agent-scalper": ["@prima/agent-scalper@workspace:apps/agent-scalper"],
+
+    "@prima/api": ["@prima/api@workspace:apps/api"],
+
+    "@prima/learning-bus": ["@prima/learning-bus@workspace:packages/learning-bus"],
+
+    "@prima/shared": ["@prima/shared@workspace:packages/shared"],
+
     "@scure/base": ["@scure/base@1.2.6", "", {}, "sha512-g/nm5FgUa//MCj1gV09zTJTaM6KBAHqLN907YVQqf7zC49+DcO4B1so4ZX07Ef10Twr6nuqYEH9GEggFXA4Fmg=="],
 
     "@scure/bip32": ["@scure/bip32@1.7.0", "", { "dependencies": { "@noble/curves": "~1.9.0", "@noble/hashes": "~1.8.0", "@scure/base": "~1.2.5" } }, "sha512-E4FFX/N3f4B80AKWp5dP6ow+flD1LQZo/w8UnLGYZO674jS6YnYeepycOOksv+vLPSpgN35wgKgy+ybfTb2SMw=="],
@@ -201,6 +271,8 @@
     "buffer-xor": ["buffer-xor@1.0.3", "", {}, "sha512-571s0T7nZWK6vB67HI5dyUF7wXiNcfaPPPTl6zYCNApANjIvYJTg7hlud/+cJpdAhS7dVzqMLmfhfHR3rAcOjQ=="],
 
     "bufferutil": ["bufferutil@4.1.0", "", { "dependencies": { "node-gyp-build": "^4.3.0" } }, "sha512-ZMANVnAixE6AWWnPzlW2KpUrxhm9woycYvPOo67jWHyFowASTEd9s+QN1EIMsSDtwhIxN4sWE1jotpuDUIgyIw=="],
+
+    "bun-types": ["bun-types@1.3.13", "", { "dependencies": { "@types/node": "*" } }, "sha512-QXKeHLlOLqQX9LgYaHJfzdBaV21T63HhFJnvuRCcjZiaUDpbs5ED1MgxbMra71CsryN/1dAoXuJJJwIv/2drVA=="],
 
     "bytes": ["bytes@3.1.2", "", {}, "sha512-/Nf7TyzTx6S3yRJObOAV7956r8cr2+Oj8AC5dt8wSP3BQAoeX58NoHyCU8P8zGkNXStjTSi6fzO6F0pBdcYbEg=="],
 
@@ -371,6 +443,8 @@
     "hasown": ["hasown@2.0.3", "", { "dependencies": { "function-bind": "^1.1.2" } }, "sha512-ej4AhfhfL2Q2zpMmLo7U1Uv9+PyhIZpgQLGT1F9miIGmiCJIoCgSmczFdrc97mWT4kVY72KA+WnnhJ5pghSvSg=="],
 
     "hmac-drbg": ["hmac-drbg@1.0.1", "", { "dependencies": { "hash.js": "^1.0.3", "minimalistic-assert": "^1.0.0", "minimalistic-crypto-utils": "^1.0.1" } }, "sha512-Tti3gMqLdZfhOQY1Mzf/AanLiqh1WTiJgEj26ZuYQ9fbkLomzGchCws4FyrSd4VkpBfiNhaE1On+lOz894jvXg=="],
+
+    "hono": ["hono@4.12.16", "", {}, "sha512-jN0ZewiNAWSe5khM3EyCmBb250+b40wWbwNILNfEvq84VREWwOIkuUsFONk/3i3nqkz7Oe1PcpM2mwQEK2L9Kg=="],
 
     "http-errors": ["http-errors@2.0.1", "", { "dependencies": { "depd": "~2.0.0", "inherits": "~2.0.4", "setprototypeof": "~1.2.0", "statuses": "~2.0.2", "toidentifier": "~1.0.1" } }, "sha512-4FbRdAX+bSdmo4AUFuS0WNiPz8NgFt+r8ThgNWmlrjQjt1Q7ZR9+zTlce2859x4KSXrwIsaeTqDoKQmtP8pLmQ=="],
 
