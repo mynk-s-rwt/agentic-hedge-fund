@@ -1,0 +1,13 @@
+{
+  "chainId": 11155111,
+  "rpcUrl": "https://sepolia.drpc.org",
+  "explorer": "https://sepolia.etherscan.io",
+  "usdc": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+  "weth": "0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14",
+  "uniswap_v3": {
+    "swap_router_02": "0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E",
+    "quoter_v2": "0xEd1f6473345F45b75F8179591dd5bA1888cf2FB3",
+    "pool_usdc_weth_005": "0x3289680dd4d6c10bb19b899729cda5eef58aeff1",
+    "pool_fee": 500
+  }
+}
