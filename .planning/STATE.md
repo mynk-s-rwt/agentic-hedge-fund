@@ -8,7 +8,7 @@
 
 **Core Value:** Anyone can open a trade row and understand exactly what the agent saw, what it decided, why, whether it followed risk rules, what quote it received, how execution happened, where it settled, and how the result was broadcast — every link verifiable end-to-end.
 
-**Current Focus:** Roadmap created. Awaiting Phase 0 planning (`/gsd:plan-phase 0`).
+**Current Focus:** Phase 0 Wave 1 complete — executing Wave 2 next (`/gsd-execute-phase 0 --wave 2`).
 
 **Hackathon:** ETHGlobal OpenAgents 2026 — three load-bearing sponsors (0G Compute + Storage, KeeperHub, Gensyn AXL).
 
@@ -16,11 +16,11 @@
 
 | Field | Value |
 |-------|-------|
-| Phase | Phase 0 (not started) |
-| Plan | None |
-| Status | Roadmap complete, awaiting plan-phase |
-| Progress | `[                    ]` 0/7 phases complete (0%) |
-| Last action | Roadmap created from REQUIREMENTS.md + research SUMMARY.md |
+| Phase | Phase 0 (in progress — Wave 1 complete) |
+| Plan | 2/6 plans complete (00-01 ✓, 00-06 ✓) |
+| Status | Wave 1 done — ready for `/gsd-execute-phase 0 --wave 2` |
+| Progress | `[===                 ]` 0/7 phases complete (Wave 1/4 done) |
+| Last action | Wave 1 executed: Bun monorepo skeleton (00-01) + FEEDBACK.md + AXL placeholder (00-06). Typecheck exits 0 across all 7 workspaces. |
 
 ## Phase Overview
 
@@ -41,9 +41,9 @@
 | Orphaned requirements | 0 |
 | Phases | 7 |
 | Hard constraints validated | 10/10 |
-| Plans drafted | 0 |
-| Plans approved | 0 |
-| Plans complete | 0 |
+| Plans drafted | 6 |
+| Plans approved | 6 |
+| Plans complete | 2 |
 
 ## Accumulated Context
 
@@ -102,9 +102,9 @@
 
 ### TODOs
 
-- Begin Phase 0 planning via `/gsd:plan-phase 0`
-- During Phase 0: pre-create KeeperHub workflows + fund Turnkey wallets BEFORE any further phase starts
-- During Phase 0: run Bun + 0G SDK compatibility spike (30 min budget)
+- During Phase 0 Wave 2: verify Bun + 0G SDK compatibility (spike; Node sidecar fallback pre-defined if needed)
+- During Phase 0 Wave 2: verify KeeperHub workflow REST endpoint shapes on first SDK call
+- During Phase 0 Wave 3: pre-create KeeperHub workflows + fund Turnkey wallets BEFORE Phase 1 starts
 
 ### Blockers
 
@@ -114,10 +114,10 @@ None.
 
 | Field | Value |
 |-------|-------|
-| Last command | (initialization — roadmap created) |
-| Last context window | Roadmap creation from REQUIREMENTS.md + research/SUMMARY.md |
-| Next command | `/gsd:plan-phase 0` |
-| Files in active context | PROJECT.md, REQUIREMENTS.md, ROADMAP.md, research/SUMMARY.md, research/STACK.md, research/ARCHITECTURE.md, research/PITFALLS.md, research/FEATURES.md, config.json |
+| Last command | `/gsd-execute-phase 0 --wave 1` (2026-05-01) |
+| Last context window | Wave 1 execution (plans 00-01, 00-06) |
+| Next command | `/gsd-execute-phase 0 --wave 2` |
+| Files in active context | PROJECT.md, REQUIREMENTS.md, ROADMAP.md, STATE.md, phases/00-scaffold-sponsor-spikes/, config.json |
 
 ## Files
 
@@ -134,10 +134,17 @@ None.
 - `.planning/research/FEATURES.md`
 - `.planning/config.json`
 
-### Pending
+### Phase 0 Plans (ready for execution)
 
-- `.planning/phase-0-plan.md` (after `/gsd:plan-phase 0`)
+- `.planning/phases/00-scaffold-sponsor-spikes/00-01-PLAN.md` — Wave 1: Bun monorepo skeleton
+- `.planning/phases/00-scaffold-sponsor-spikes/00-02-PLAN.md` — Wave 2: 0G Compute + Storage spikes
+- `.planning/phases/00-scaffold-sponsor-spikes/00-03-PLAN.md` — Wave 2: KeeperHub REST spike
+- `.planning/phases/00-scaffold-sponsor-spikes/00-04-PLAN.md` — Wave 3: KeeperHub workflow + Turnkey wallet provisioning
+- `.planning/phases/00-scaffold-sponsor-spikes/00-05-PLAN.md` — Wave 4: viem balance reader + verify script (autonomous: false — requires manual wallet funding)
+- `.planning/phases/00-scaffold-sponsor-spikes/00-06-PLAN.md` — Wave 1: FEEDBACK.md + AXL README placeholder
+- `.planning/phases/00-scaffold-sponsor-spikes/00-RESEARCH.md`
+- `.planning/phases/00-scaffold-sponsor-spikes/00-VALIDATION.md`
 
 ---
 *State initialized: 2026-04-30*
-*Last updated: 2026-04-30 after roadmap creation*
+*Last updated: 2026-05-01 — repaired stale fields after Phase 0 plan creation*
