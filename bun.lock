@@ -45,6 +45,14 @@
         "hono": "^4.12.16",
       },
     },
+    "apps/og-sidecar": {
+      "name": "@prima/og-sidecar",
+      "version": "0.0.0",
+      "dependencies": {
+        "@prima/shared": "workspace:*",
+        "hono": "^4.12.16",
+      },
+    },
     "packages/adapters": {
       "name": "@prima/adapters",
       "version": "0.0.0",
@@ -189,6 +197,8 @@
     "@prima/api": ["@prima/api@workspace:apps/api"],
 
     "@prima/learning-bus": ["@prima/learning-bus@workspace:packages/learning-bus"],
+
+    "@prima/og-sidecar": ["@prima/og-sidecar@workspace:apps/og-sidecar"],
 
     "@prima/shared": ["@prima/shared@workspace:packages/shared"],
 
