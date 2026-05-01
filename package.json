@@ -1,7 +1,7 @@
 {
   "name": "prima",
   "private": true,
-  "workspaces": ["apps/*", "packages/*"],
+  "workspaces": ["apps/*", "packages/*", "scripts"],
   "scripts": {
     "typecheck": "bun --filter '*' typecheck",
     "lint": "biome check .",

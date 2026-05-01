@@ -1,0 +1,22 @@
+{
+  "prima-cycle": {
+    "handle": "prima-cycle",
+    "style": "cycle",
+    "walletId": "PLACEHOLDER_wallet_prima-cycle",
+    "walletAddress": "0x0000000000000000000000000000000000000001",
+    "tradeWorkflowId": "PLACEHOLDER_trade_prima-cycle",
+    "reflectWorkflowId": "PLACEHOLDER_reflect_prima-cycle",
+    "axlPort": 9002,
+    "subscriptions": []
+  },
+  "prima-scalper": {
+    "handle": "prima-scalper",
+    "style": "scalper",
+    "walletId": "PLACEHOLDER_wallet_prima-scalper",
+    "walletAddress": "0x0000000000000000000000000000000000000002",
+    "tradeWorkflowId": "PLACEHOLDER_trade_prima-scalper",
+    "reflectWorkflowId": "PLACEHOLDER_reflect_prima-scalper",
+    "axlPort": 9012,
+    "subscriptions": []
+  }
+}

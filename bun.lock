@@ -82,6 +82,12 @@
         "zod": "^3.23",
       },
     },
+    "scripts": {
+      "name": "@prima/scripts",
+      "dependencies": {
+        "@prima/shared": "workspace:*",
+      },
+    },
   },
   "packages": {
     "@0gfoundation/0g-compute-ts-sdk": ["@0gfoundation/0g-compute-ts-sdk@0.8.0", "", { "dependencies": { "@ethersproject/bytes": "^5.7.0", "@ethersproject/keccak256": "^5.7.0", "adm-zip": "^0.5.16", "axios": "^1.7.9", "brotli": "^1.3.3", "buffer": "^6.0.3", "chalk": "^4.1.2", "circomlibjs": "^0.1.6", "cli-table3": "^0.6.5", "commander": "^13.0.0", "crypto-browserify": "^3.12.1", "crypto-js": "^4.2.0", "dotenv": "16.4.7", "eciesjs": "^0.4.13", "express": "5.1.0", "form-data": "^4.0.1", "prompts": "^2.4.2", "stream-browserify": "^3.0.0", "tslib": "^2.6.2", "update-notifier": "^7.3.1", "util": "^0.12.5" }, "peerDependencies": { "@types/circomlibjs": "^0.1.6", "@types/crypto-js": "^4.2.2", "ethers": "^6.13.1" }, "bin": { "0g-compute-cli": "cli.commonjs/cli/index.js" } }, "sha512-+keeuR+7xO9RlGoNkMx5JRt0W8ZYEz+j+GI+UNMqnqcC2allyCgtflZs+2gl2q1/G8a4Z3RhNvz3diTw2FQoIg=="],
@@ -199,6 +205,8 @@
     "@prima/learning-bus": ["@prima/learning-bus@workspace:packages/learning-bus"],
 
     "@prima/og-sidecar": ["@prima/og-sidecar@workspace:apps/og-sidecar"],
+
+    "@prima/scripts": ["@prima/scripts@workspace:scripts"],
 
     "@prima/shared": ["@prima/shared@workspace:packages/shared"],
 

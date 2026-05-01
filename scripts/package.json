@@ -1,0 +1,12 @@
+{
+  "name": "@prima/scripts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "provision-agents": "bun run provision-agents.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@prima/shared": "workspace:*"
+  }
+}
