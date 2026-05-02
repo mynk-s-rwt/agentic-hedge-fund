@@ -8,7 +8,7 @@ import {
   type RiskCheckResult,
   type StrategySnapshot,
 } from '@prima/shared';
-import { erc20Abi, createPublicClient, formatEther, formatUnits, http, parseAbi } from 'viem';
+import { erc20Abi, createPublicClient, formatUnits, http } from 'viem';
 
 import { buildInternalEvent, outcomeToEventPayload, resetToMonitoring, transitionState } from './fsm';
 import type {
@@ -25,10 +25,6 @@ const SEPOLIA_RPC_URL = process.env.SEPOLIA_RPC_URL ?? contracts.rpcUrl;
 const MONITOR_WETH_SAMPLE = 10n ** 15n;
 const WETH_DECIMALS = 18;
 const USDC_DECIMALS = 6;
-const POOL_ABI = parseAbi([
-  'function slot0() view returns (uint160 sqrtPriceX96,int24 tick,uint16 observationIndex,uint16 observationCardinality,uint16 observationCardinalityNext,uint8 feeProtocol,bool unlocked)',
-]);
-
 const publicClient = createPublicClient({
   transport: http(SEPOLIA_RPC_URL),
 });
@@ -123,7 +119,7 @@ export class AgentRuntime {
       this.#state = resetToMonitoring(this.#state);
     }
 
-    const [quote, ethBalance, usdcBalance] = await Promise.all([
+    const [quote, wethBalance, usdcBalance] = await Promise.all([
       this.#deps.uniswap.quote({
         pair: 'USDC/WETH',
         signal: 'SELL',
@@ -131,8 +127,11 @@ export class AgentRuntime {
         recipient: this.#deps.config.walletAddress as `0x${string}`,
         deadline: BigInt(Math.floor(Date.now() / 1000) + 300),
       }),
-      publicClient.getBalance({
-        address: this.#deps.config.walletAddress as `0x${string}`,
+      publicClient.readContract({
+        address: contracts.weth as `0x${string}`,
+        abi: erc20Abi,
+        functionName: 'balanceOf',
+        args: [this.#deps.config.walletAddress as `0x${string}`],
       }),
       publicClient.readContract({
         address: contracts.usdc as `0x${string}`,
@@ -152,7 +151,7 @@ export class AgentRuntime {
       momentum,
       balances: {
         usdc: Number(formatUnits(usdcBalance, USDC_DECIMALS)),
-        weth: Number(formatEther(ethBalance)),
+        weth: Number(formatUnits(wethBalance, WETH_DECIMALS)),
       },
       strategy: this.#strategy(),
       peerLearnings: [],
@@ -216,6 +215,7 @@ export class AgentRuntime {
         confidence: decision.confidence,
         snapshotHash,
         cached: inference.cached,
+        outcome: decision.signal === 'HOLD' ? 'hold' : null,
       },
     });
 
@@ -246,14 +246,6 @@ export class AgentRuntime {
 
   async recordHold(signal: RuntimeSignalContext) {
     this.#lastOutcome = 'hold';
-    await this.#emit('signal_received', {
-      state: 'Signaling',
-      decisionId: signal.decisionId,
-      payload: outcomeToEventPayload('hold', {
-        signal: signal.decision.signal,
-        snapshotHash: signal.snapshotHash,
-      }),
-    });
 
     return {
       kind: 'hold',
