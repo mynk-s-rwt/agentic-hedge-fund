@@ -16,12 +16,13 @@ import type {
   AgentRuntimeTickResult,
   PersistedOutcomeMarker,
   Phase1RuntimeState,
-  RuntimeReadyForExecutionResult,
   RuntimeRiskBlockedResult,
   RuntimeSignalContext,
+  RuntimeSettledResult,
 } from './types';
 
 const SEPOLIA_RPC_URL = process.env.SEPOLIA_RPC_URL ?? contracts.rpcUrl;
+const OG_KV_STREAM_ID = process.env.OG_KV_STREAM_ID ?? '';
 const MONITOR_WETH_SAMPLE = 10n ** 15n;
 const WETH_DECIMALS = 18;
 const USDC_DECIMALS = 6;
@@ -79,33 +80,47 @@ export class AgentRuntime {
     try {
       const snapshot = await this.monitor();
       const signal = await this.signal(snapshot);
+      const persistedDecision = await this.persistDecisionProof(signal);
 
-      if (signal.decision.signal === 'HOLD') {
-        return await this.recordHold(signal);
+      if (persistedDecision.decision.signal === 'HOLD') {
+        return await this.recordHold(persistedDecision);
       }
 
-      const risk = await this.riskCheck(snapshot, signal);
+      const risk = await this.riskCheck(snapshot, persistedDecision);
       if (!risk.ok) {
-        return await this.recordRiskBlocked(signal, risk);
+        return await this.recordRiskBlocked(persistedDecision, risk);
       }
 
       this.#transition('Quoting');
       await this.#emit('risk_passed', {
-        decisionId: signal.decisionId,
+        decisionId: persistedDecision.decisionId,
         payload: {
-          signal: signal.decision.signal,
-          confidence: signal.decision.confidence,
-          snapshotHash: signal.snapshotHash,
+          signal: persistedDecision.decision.signal,
+          confidence: persistedDecision.decision.confidence,
+          snapshotHash: persistedDecision.snapshotHash,
         },
       });
 
+      const quoted = await this.quote(persistedDecision);
+      const execution = await this.execute(persistedDecision, quoted);
+      const settledExecution = await this.pollExecution(persistedDecision, execution);
+      const settlement = await this.settle(persistedDecision, quoted, settledExecution);
+      this.#transition('Broadcasting');
+      const tradeRecord = await this.persistTradeRecord(
+        persistedDecision,
+        quoted,
+        settledExecution,
+        settlement,
+      );
+
       return {
-        kind: 'ready_for_execution',
+        kind: 'settled',
         state: this.#state,
-        decisionId: signal.decisionId,
-        snapshotHash: signal.snapshotHash,
-        risk,
-      } satisfies RuntimeReadyForExecutionResult;
+        decisionId: persistedDecision.decisionId,
+        executionRunId: settledExecution.runId,
+        tradeId: tradeRecord.tradeId,
+        tradeStorageRoot: tradeRecord.storageRoot,
+      } satisfies RuntimeSettledResult;
     } finally {
       this.#busy = false;
       this.#state = resetToMonitoring(this.#state);
@@ -119,29 +134,7 @@ export class AgentRuntime {
       this.#state = resetToMonitoring(this.#state);
     }
 
-    const [quote, wethBalance, usdcBalance] = await Promise.all([
-      this.#deps.uniswap.quote({
-        pair: 'USDC/WETH',
-        signal: 'SELL',
-        amountIn: MONITOR_WETH_SAMPLE,
-        recipient: this.#deps.config.walletAddress as `0x${string}`,
-        deadline: BigInt(Math.floor(Date.now() / 1000) + 300),
-      }),
-      publicClient.readContract({
-        address: contracts.weth as `0x${string}`,
-        abi: erc20Abi,
-        functionName: 'balanceOf',
-        args: [this.#deps.config.walletAddress as `0x${string}`],
-      }),
-      publicClient.readContract({
-        address: contracts.usdc as `0x${string}`,
-        abi: erc20Abi,
-        functionName: 'balanceOf',
-        args: [this.#deps.config.walletAddress as `0x${string}`],
-      }),
-    ]);
-
-    const priceUsd = Number(formatUnits(quote.amountOut, USDC_DECIMALS)) / Number(formatUnits(MONITOR_WETH_SAMPLE, WETH_DECIMALS));
+    const { priceUsd, balances } = await this.#readBalancesAndPrice();
     const { rsi, momentum } = this.#updateIndicators(priceUsd);
     const snapshot = {
       pair: 'USDC/WETH' as AssetPair,
@@ -149,10 +142,7 @@ export class AgentRuntime {
       priceUsd,
       rsi,
       momentum,
-      balances: {
-        usdc: Number(formatUnits(usdcBalance, USDC_DECIMALS)),
-        weth: Number(formatUnits(wethBalance, WETH_DECIMALS)),
-      },
+      balances,
       strategy: this.#strategy(),
       peerLearnings: [],
     } satisfies MarketSnapshot;
@@ -189,41 +179,12 @@ export class AgentRuntime {
       ],
       marketSnapshot: snapshot,
     });
-    const decision = inference.decision;
-
-    if (inference.kind === 'decision') {
-      inference.teeVerification
-        .then(async (result) => {
-          if (result.valid) {
-            await this.#emit('tee_verified', {
-              state: 'Signaling',
-              decisionId,
-              payload: {
-                chatId: result.chatId,
-                providerAddress: result.providerAddress,
-              },
-            });
-          }
-        })
-        .catch(() => undefined);
-    }
-
-    await this.#emit('signal_received', {
-      decisionId,
-      payload: {
-        signal: decision.signal,
-        confidence: decision.confidence,
-        snapshotHash,
-        cached: inference.cached,
-        outcome: decision.signal === 'HOLD' ? 'hold' : null,
-      },
-    });
 
     return {
       decisionId,
       snapshot,
       snapshotHash,
-      decision,
+      decision: inference.decision,
       inference,
     };
   }
@@ -280,6 +241,268 @@ export class AgentRuntime {
     };
   }
 
+  async persistDecisionProof(signal: RuntimeSignalContext) {
+    const fileName = `${signal.decisionId}.json`;
+    const teeStatus: 'pending' | 'skipped' =
+      signal.inference.kind === 'decision' ? 'pending' : 'skipped';
+    const upload = await this.#deps.ogStorage.uploadDecisionFile(
+      this.#deps.config.handle,
+      fileName,
+      JSON.stringify(
+        {
+          decisionId: signal.decisionId,
+          snapshotHash: signal.snapshotHash,
+          snapshot: signal.snapshot,
+          decision: signal.decision,
+          teeStatus,
+          inference: summarizeInference(signal.inference),
+        },
+        null,
+        2,
+      ),
+    );
+
+    await this.#emit('signal_received', {
+      decisionId: signal.decisionId,
+      payload: {
+        signal: signal.decision.signal,
+        confidence: signal.decision.confidence,
+        reasoning: signal.decision.reasoning,
+        assetPair: signal.decision.assetPair,
+        sizeUsd: signal.decision.sizeUsd,
+        snapshotHash: signal.snapshotHash,
+        storageRoot: upload.rootHash,
+        chatId: signal.inference.kind === 'decision' ? signal.inference.meta.chatId : null,
+        teeStatus,
+        outcome: signal.decision.signal === 'HOLD' ? 'hold' : null,
+      },
+    });
+
+    if (signal.inference.kind === 'decision') {
+      signal.inference.teeVerification
+        .then(async (result) => {
+          await this.#emit('tee_verified', {
+            state: 'Signaling',
+            decisionId: signal.decisionId,
+            payload: {
+              valid: result.valid,
+              chatId: result.chatId,
+              providerAddress: result.providerAddress,
+              error: result.error ?? null,
+            },
+          });
+        })
+        .catch(() => undefined);
+    }
+
+    return {
+      ...signal,
+      decisionStorageRoot: upload.rootHash,
+      decisionKeyPath: upload.keyPath,
+      teeStatus,
+    };
+  }
+
+  async quote(
+    signal: RuntimeSignalContext & { decisionStorageRoot: string },
+  ) {
+    const quoteId = `${signal.decisionId}:quote`;
+    const quote = await this.#deps.uniswap.quote({
+      pair: signal.decision.assetPair,
+      signal: signal.decision.signal as Extract<typeof signal.decision.signal, 'BUY' | 'SELL'>,
+      amountIn: toTradeAmount(signal.decision.signal, signal.decision.sizeUsd, signal.snapshot.priceUsd),
+      recipient: this.#deps.config.walletAddress as `0x${string}`,
+      deadline: BigInt(Math.floor(Date.now() / 1000) + 300),
+    });
+
+    await this.#emit('quote_received', {
+      decisionId: signal.decisionId,
+      payload: {
+        quoteId,
+        amountIn: quote.amountIn.toString(),
+        amountOut: quote.amountOut.toString(),
+        route: quote.route,
+        priceImpact: quote.priceImpactPct,
+        calldata: quote.calldata,
+        gasEstimate: quote.gasEstimate.toString(),
+      },
+    });
+
+    return { quoteId, quote };
+  }
+
+  async execute(
+    signal: RuntimeSignalContext & { decisionStorageRoot: string },
+    quoted: { quoteId: string; quote: Awaited<ReturnType<AgentRuntime['quote']>>['quote'] },
+  ) {
+    this.#transition('Executing');
+    const execution = await this.#deps.keeperHub.triggerWorkflow(
+      this.#deps.config.tradeWorkflowId,
+      {
+        pair: signal.decision.assetPair,
+        signal: signal.decision.signal,
+        amountIn: quoted.quote.amountIn.toString(),
+        amountOut: quoted.quote.amountOut.toString(),
+        calldata: quoted.quote.calldata,
+        router: quoted.quote.route.router,
+        value: quoted.quote.value.toString(),
+      },
+    );
+
+    await this.#emit('execution_started', {
+      decisionId: signal.decisionId,
+      payload: {
+        quoteId: quoted.quoteId,
+        runId: execution.runId,
+        workflowId: execution.workflowId,
+        status: execution.status,
+        txHash: execution.txHash,
+        gasUsed: execution.gasUsed,
+        retryCount: execution.retryCount,
+        logs: execution.logs,
+      },
+    });
+
+    return execution;
+  }
+
+  async pollExecution(
+    signal: RuntimeSignalContext & { decisionStorageRoot: string },
+    execution: Awaited<ReturnType<AgentRuntime['execute']>>,
+  ) {
+    const settled = await this.#deps.keeperHub.pollExecution(
+      execution.workflowId,
+      execution.runId,
+    );
+    await this.#emit('execution_settled', {
+      state: 'Settled',
+      decisionId: signal.decisionId,
+      payload: {
+        runId: settled.runId,
+        workflowId: settled.workflowId,
+        status: settled.status,
+        txHash: settled.txHash,
+        gasUsed: settled.gasUsed,
+        retryCount: settled.retryCount,
+        logs: settled.logs,
+      },
+    });
+
+    return settled;
+  }
+
+  async settle(
+    signal: RuntimeSignalContext & { decisionStorageRoot: string },
+    quoted: { quoteId: string; quote: Awaited<ReturnType<AgentRuntime['quote']>>['quote'] },
+    execution: Awaited<ReturnType<AgentRuntime['pollExecution']>>,
+  ) {
+    this.#transition('Settled');
+
+    const { priceUsd, balances } = await this.#readBalancesAndPrice();
+    const preNav = signal.snapshot.balances.usdc + signal.snapshot.balances.weth * signal.snapshot.priceUsd;
+    const navUsd = balances.usdc + balances.weth * priceUsd;
+    const pnlDelta = Number((navUsd - preNav).toFixed(6));
+    const fillAmount =
+      signal.decision.signal === 'BUY'
+        ? Number((balances.weth - signal.snapshot.balances.weth).toFixed(8))
+        : Number((balances.usdc - signal.snapshot.balances.usdc).toFixed(6));
+
+    const positions = {
+      pair: signal.decision.assetPair,
+      usdc: balances.usdc,
+      weth: balances.weth,
+      navUsd,
+      lastRunId: execution.runId,
+      lastTxHash: execution.txHash,
+      updatedAt: new Date().toISOString(),
+    };
+    const navPoint = {
+      ts: new Date().toISOString(),
+      navUsd,
+      pnlDelta,
+    };
+
+    const kvStreamId = this.#kvStreamId();
+    const existingNav = await this.#deps.ogStorage.kvGet(
+      this.#deps.config.handle,
+      kvStreamId,
+      'nav',
+    );
+    const navHistory = parseNavHistory(existingNav);
+    navHistory.push(navPoint);
+
+    await this.#deps.ogStorage.kvSet(
+      this.#deps.config.handle,
+      kvStreamId,
+      'positions',
+      JSON.stringify(positions),
+    );
+    await this.#deps.ogStorage.kvSet(
+      this.#deps.config.handle,
+      kvStreamId,
+      'nav',
+      JSON.stringify(navHistory),
+    );
+
+    return {
+      quoted,
+      execution,
+      positions,
+      navUsd,
+      pnlDelta,
+      fillAmount,
+      postBalances: balances,
+      priceUsd,
+    };
+  }
+
+  async persistTradeRecord(
+    signal: RuntimeSignalContext & { decisionStorageRoot: string; teeStatus: 'pending' | 'skipped' },
+    quoted: { quoteId: string; quote: Awaited<ReturnType<AgentRuntime['quote']>>['quote'] },
+    execution: Awaited<ReturnType<AgentRuntime['pollExecution']>>,
+    settlement: Awaited<ReturnType<AgentRuntime['settle']>>,
+  ) {
+    const tradeId = `${signal.decisionId}:trade`;
+    const upload = await this.#deps.ogStorage.uploadTradeFile(
+      this.#deps.config.handle,
+      `${tradeId}.json`,
+      JSON.stringify(
+        {
+          tradeId,
+          decisionId: signal.decisionId,
+          decisionStorageRoot: signal.decisionStorageRoot,
+          quote: quoted.quote,
+          execution,
+          settlement,
+          teeStatus: signal.teeStatus,
+        },
+        null,
+        2,
+      ),
+    );
+
+    await this.#emit('trade_recorded', {
+      state: 'Broadcasting',
+      decisionId: signal.decisionId,
+      tradeId,
+      payload: {
+        executionRunId: execution.runId,
+        storageRoot: upload.rootHash,
+        fillAmount: settlement.fillAmount.toString(),
+        pnlDelta: settlement.pnlDelta.toString(),
+        navUsd: settlement.navUsd.toString(),
+        positions: settlement.positions,
+        txHash: execution.txHash,
+        teeStatus: signal.teeStatus,
+      },
+    });
+
+    return {
+      tradeId,
+      storageRoot: upload.rootHash,
+    };
+  }
+
   #transition(next: Parameters<typeof transitionState>[1]) {
     this.#state = transitionState(this.#state, next);
   }
@@ -331,6 +554,48 @@ export class AgentRuntime {
 
     return { rsi, momentum };
   }
+
+  async #readBalancesAndPrice() {
+    const [quote, wethBalance, usdcBalance] = await Promise.all([
+      this.#deps.uniswap.quote({
+        pair: 'USDC/WETH',
+        signal: 'SELL',
+        amountIn: MONITOR_WETH_SAMPLE,
+        recipient: this.#deps.config.walletAddress as `0x${string}`,
+        deadline: BigInt(Math.floor(Date.now() / 1000) + 300),
+      }),
+      publicClient.readContract({
+        address: contracts.weth as `0x${string}`,
+        abi: erc20Abi,
+        functionName: 'balanceOf',
+        args: [this.#deps.config.walletAddress as `0x${string}`],
+      }),
+      publicClient.readContract({
+        address: contracts.usdc as `0x${string}`,
+        abi: erc20Abi,
+        functionName: 'balanceOf',
+        args: [this.#deps.config.walletAddress as `0x${string}`],
+      }),
+    ]);
+
+    return {
+      priceUsd:
+        Number(formatUnits(quote.amountOut, USDC_DECIMALS)) /
+        Number(formatUnits(MONITOR_WETH_SAMPLE, WETH_DECIMALS)),
+      balances: {
+        usdc: Number(formatUnits(usdcBalance, USDC_DECIMALS)),
+        weth: Number(formatUnits(wethBalance, WETH_DECIMALS)),
+      },
+    };
+  }
+
+  #kvStreamId() {
+    if (!OG_KV_STREAM_ID) {
+      throw new Error('OG_KV_STREAM_ID is required for position and NAV writes');
+    }
+
+    return OG_KV_STREAM_ID;
+  }
 }
 
 function sha256(value: unknown) {
@@ -365,4 +630,49 @@ function computeRsi(prices: number[]) {
 
   const rs = gains / losses;
   return Number((100 - 100 / (1 + rs)).toFixed(2));
+}
+
+function summarizeInference(inference: RuntimeSignalContext['inference']) {
+  if (inference.kind === 'rate_limited') {
+    return {
+      kind: inference.kind,
+      cached: inference.cached,
+      reason: inference.reason,
+      limiterReason: inference.limiterReason,
+      retryAfterMs: inference.retryAfterMs,
+    };
+  }
+
+  return {
+    kind: inference.kind,
+    cached: inference.cached,
+    meta: inference.meta,
+    teeStatus: inference.teeStatus,
+  };
+}
+
+function toTradeAmount(
+  signal: RuntimeSignalContext['decision']['signal'],
+  sizeUsd: number,
+  priceUsd: number,
+) {
+  if (signal === 'BUY') {
+    return BigInt(Math.max(1, Math.round(sizeUsd * 10 ** USDC_DECIMALS)));
+  }
+
+  const wethAmount = priceUsd <= 0 ? 0 : sizeUsd / priceUsd;
+  return BigInt(Math.max(1, Math.round(wethAmount * 10 ** WETH_DECIMALS)));
+}
+
+function parseNavHistory(raw: string | null) {
+  if (!raw) {
+    return [] as Array<{ ts: string; navUsd: number; pnlDelta: number }>;
+  }
+
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
 }

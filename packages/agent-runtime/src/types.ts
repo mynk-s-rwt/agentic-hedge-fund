@@ -65,6 +65,15 @@ export interface RuntimeReadyForExecutionResult {
   risk: RiskCheckResult & { ok: true };
 }
 
+export interface RuntimeSettledResult {
+  kind: 'settled';
+  state: Phase1RuntimeState;
+  decisionId: string;
+  executionRunId: string;
+  tradeId: string;
+  tradeStorageRoot: string;
+}
+
 export interface RuntimeBusyResult {
   kind: 'busy_skip';
   state: Phase1RuntimeState;
@@ -74,4 +83,5 @@ export type AgentRuntimeTickResult =
   | RuntimeBusyResult
   | RuntimeHoldResult
   | RuntimeRiskBlockedResult
-  | RuntimeReadyForExecutionResult;
+  | RuntimeReadyForExecutionResult
+  | RuntimeSettledResult;
