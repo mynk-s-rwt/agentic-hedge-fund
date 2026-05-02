@@ -114,6 +114,7 @@ async function getOrgWallet(): Promise<string | null> {
     const data = (await res.json()) as Record<string, unknown>;
     const address =
       (data['address'] as string | undefined) ??
+      (data['walletAddress'] as string | undefined) ??
       ((data['wallet'] as Record<string, unknown> | undefined)?.['address'] as string | undefined);
     if (!address) {
       console.error('[FAIL] /user/wallet response missing address field:', JSON.stringify(data));
@@ -152,6 +153,8 @@ async function createWorkflow(name: string): Promise<{ id: string }> {
     headers,
     body: JSON.stringify({
       name,
+      nodes: [],
+      edges: [],
       chain: 'sepolia',
       paused: true,
       description: 'Prima Phase 0 workflow (EXEC-06 / ACCT-03)',

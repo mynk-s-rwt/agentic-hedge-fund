@@ -2,20 +2,20 @@
   "prima-cycle": {
     "handle": "prima-cycle",
     "style": "cycle",
-    "walletId": "PLACEHOLDER_wallet_prima-cycle",
-    "walletAddress": "0x0000000000000000000000000000000000000001",
-    "tradeWorkflowId": "PLACEHOLDER_trade_prima-cycle",
-    "reflectWorkflowId": "PLACEHOLDER_reflect_prima-cycle",
+    "walletAddress": "0x5Ee4bA16c00D342b1b1e3168FA3e25e363E1C427",
+    "keeperHubWalletAddress": "0xaffac0599e1f31ab3e2d78ecc8861b91bc70f66c",
+    "tradeWorkflowId": "8c5ynm9ch8wyz9eijb66a",
+    "reflectWorkflowId": "9xvvmszd7r4sj4fwf8ag8",
     "axlPort": 9002,
     "subscriptions": []
   },
   "prima-scalper": {
     "handle": "prima-scalper",
     "style": "scalper",
-    "walletId": "PLACEHOLDER_wallet_prima-scalper",
-    "walletAddress": "0x0000000000000000000000000000000000000002",
-    "tradeWorkflowId": "PLACEHOLDER_trade_prima-scalper",
-    "reflectWorkflowId": "PLACEHOLDER_reflect_prima-scalper",
+    "walletAddress": "0x6316F56fcA4BeCC668Deb031bE919d17284Cbc73",
+    "keeperHubWalletAddress": "0xaffac0599e1f31ab3e2d78ecc8861b91bc70f66c",
+    "tradeWorkflowId": "uhba6vvwtv4ocm3zxp2dh",
+    "reflectWorkflowId": "ign1jbh0d5wp2x7f6m0ik",
     "axlPort": 9012,
     "subscriptions": []
   }
