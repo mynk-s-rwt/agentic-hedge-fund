@@ -44,6 +44,23 @@ Required sponsor evidence before the real-swap gate:
 - `logs/phase-1/storage-ready.log` proving encrypted upload works with the canonical 32-byte key contract
 - `logs/phase-1/keeperhub-ready.log` proving the configured `prima-cycle.tradeWorkflowId` can be triggered and polled successfully
 
+Required sponsor evidence contract:
+- `logs/phase-1/compute-ready.log` is JSON with:
+  - `computeReady: true`
+  - `providerAddress` as a `0x...` address
+  - `chatId` as the verified inference/chat identifier
+  - `teeVerified: true`
+- `logs/phase-1/storage-ready.log` is JSON with:
+  - `storageReady: true`
+  - `rootHash` as a `0x...` storage root
+  - `txHash` as a `0x...` upload transaction hash
+  - `keyPath` as the uploaded artifact path
+- `logs/phase-1/keeperhub-ready.log` is JSON with:
+  - `workflowId`
+  - `triggered.runId`
+  - `terminal.status` equal to `success` or `completed`
+  - `terminal_marker` equal to `terminal_status=success`
+
 ## Per-Plan Verification Map
 
 | Task ID | Plan | Wave | Requirement | Type | Automated Command | Status |
@@ -55,17 +72,17 @@ Required sponsor evidence before the real-swap gate:
 | 1-02-02 | 01-02 | 1 | AGNT-04 | route | `grep -q 'activate' apps/api/src/routes/agents.ts && grep -q 'pause' apps/api/src/routes/agents.ts` | ⬜ pending |
 | 1-03-01 | 01-03 | 2 | DECN-06 | structure | `test -f packages/adapters/src/token-bucket.ts` | ⬜ pending |
 | 1-03-02 | 01-03 | 2 | DECN-02 / DECN-04 / DECN-05 | structure | `grep -q 'processResponse' packages/adapters/src/og-compute.ts && grep -q 'OG_USE_SIDECAR' packages/adapters/src/og-storage.ts && grep -q 'OG_STORAGE_ENCRYPTION_KEY' packages/adapters/src/og-storage.ts` | ⬜ pending |
-| 1-03-03 | 01-03 | 2 | DECN-02 / DECN-05 | sponsor-proof | `test -f logs/phase-1/compute-ready.log && grep -q 'compute_ready: true' logs/phase-1/compute-ready.log && test -f logs/phase-1/storage-ready.log && grep -q 'storage_ready: true' logs/phase-1/storage-ready.log` | ⬜ pending |
+| 1-03-03 | 01-03 | 2 | DECN-02 / DECN-05 | sponsor-proof | `test -f logs/phase-1/compute-ready.log && jq -e '.computeReady == true and (.providerAddress | startswith("0x")) and (.chatId | type == "string" and length > 0) and .teeVerified == true' logs/phase-1/compute-ready.log && test -f logs/phase-1/storage-ready.log && jq -e '.storageReady == true and (.rootHash | startswith("0x")) and (.txHash | startswith("0x")) and (.keyPath | type == "string" and length > 0)' logs/phase-1/storage-ready.log` | ⬜ pending |
 | 1-04-01 | 01-04 | 2 | EXEC-01 | structure | `test -f packages/adapters/src/uniswap.ts && grep -q 'pool_usdc_weth_005' packages/adapters/src/uniswap.ts` | ⬜ pending |
 | 1-04-02 | 01-04 | 2 | EXEC-03 / EXEC-04 | structure | `test -f packages/adapters/src/keeper-hub.ts && grep -q 'txHash' packages/adapters/src/keeper-hub.ts` | ⬜ pending |
-| 1-04-03 | 01-04 | 2 | EXEC-03 / EXEC-04 | sponsor-proof | `test -f logs/phase-1/keeperhub-ready.log && grep -q 'keeperhub_ready: true' logs/phase-1/keeperhub-ready.log && grep -q 'workflow_id:' logs/phase-1/keeperhub-ready.log` | ⬜ pending |
+| 1-04-03 | 01-04 | 2 | EXEC-03 / EXEC-04 | sponsor-proof | `test -f logs/phase-1/keeperhub-ready.log && jq -e '(.workflowId | type == "string" and length > 0) and (.triggered.runId | type == "string" and length > 0) and (.terminal.status == "success" or .terminal.status == "completed") and .terminal_marker == "terminal_status=success"' logs/phase-1/keeperhub-ready.log` | ⬜ pending |
 | 1-05-01 | 01-05 | 3 | AGNT-03 / AGNT-05 | structure | `grep -q 'RiskChecking' packages/agent-runtime/src/fsm.ts && grep -q 'Broadcasting' packages/agent-runtime/src/fsm.ts` | ⬜ pending |
 | 1-05-02 | 01-05 | 3 | AGNT-06 / DECN-01 / RISK-03 | structure | `grep -q 'recordHold' packages/agent-runtime/src/index.ts && grep -q 'recordRiskBlocked' packages/agent-runtime/src/index.ts` | ⬜ pending |
 | 1-06-01 | 01-06 | 3 | EXEC-05 / AUDT-03 | structure | `grep -q 'persistTradeRecord' packages/agent-runtime/src/index.ts` | ⬜ pending |
 | 1-06-02 | 01-06 | 3 | AUDT-01 | structure | `test -f apps/api/src/routes/trades.ts && grep -q 'audit_rows' apps/api/src/internal-events.ts` | ⬜ pending |
 | 1-07-01 | 01-07 | 4 | AGNT-01 / AGNT-07 | boot | `grep -q 'prompts/cycle.md' apps/agent-cycle/src/index.ts && grep -q 'AgentRuntime' apps/agent-cycle/src/index.ts` | ⬜ pending |
 | 1-07-02 | 01-07 | 4 | ACCT-01 / ACCT-02 / ACCT-04 | structure | `test -f apps/api/src/seed.ts && grep -q 'prima-cycle' apps/api/src/seed.ts && grep -q 'eth-momentum' apps/api/src/seed.ts` | ⬜ pending |
-| 1-07-03 | 01-07 | 4 | Phase gate | structure | `test -f scripts/verify-phase-1.sh` | ⬜ pending |
+| 1-07-03 | 01-07 | 4 | Phase gate | structure | `test -f scripts/verify-phase-1.sh && grep -q 'quick' scripts/verify-phase-1.sh && grep -q 'full' scripts/verify-phase-1.sh` | ⬜ pending |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
@@ -114,13 +131,14 @@ bash scripts/verify-phase-1.sh full
 
 - `bun --filter '*' typecheck` exits 0
 - `bash scripts/verify-phase-0.sh full` exits 0 before the real-swap gate
-- `logs/phase-1/compute-ready.log` exists and contains `compute_ready: true`
-- `logs/phase-1/storage-ready.log` exists and contains `storage_ready: true`
-- `logs/phase-1/keeperhub-ready.log` exists and contains `keeperhub_ready: true`
+- `logs/phase-1/compute-ready.log` exists and satisfies the JSON proof contract for `computeReady`, `providerAddress`, `chatId`, and `teeVerified`
+- `logs/phase-1/storage-ready.log` exists and satisfies the JSON proof contract for `storageReady`, `rootHash`, `txHash`, and `keyPath`
+- `logs/phase-1/keeperhub-ready.log` exists and satisfies the JSON proof contract for `workflowId`, `triggered.runId`, `terminal.status`, and `terminal_marker`
 - API migration completes
-- `apps/agent-cycle` boots without config/prompt errors
+- `apps/api` boots and serves `/healthz`
+- `apps/agent-cycle` boots without config/prompt errors and waits for activation
 - one HOLD row exists in SQLite
-- three `risk_blocked` rows exist with distinct reasons
+- three `risk_blocked` rows exist with distinct reasons in event payloads
 - one settled execution has a tx hash
 - one audit row joins decision, quote, execution, trade, and tx references
 
