@@ -8,7 +8,7 @@
 
 **Core Value:** Anyone can open a trade row and understand exactly what the agent saw, what it decided, why, whether it followed risk rules, what quote it received, how execution happened, where it settled, and how the result was broadcast — every link verifiable end-to-end.
 
-**Current Focus:** Phase 1 planning refinement — tightening the drafted GSD plan set so execution can start against a stricter contract.
+**Current Focus:** Phase 1 execution — Wave 2 adapter work, with 01-01 and 01-02 reconciled into native GSD state and 01-03 in progress.
 
 **Hackathon:** ETHGlobal OpenAgents 2026 — three load-bearing sponsors (0G Compute + Storage, KeeperHub, Gensyn AXL).
 
@@ -16,16 +16,16 @@
 
 | Field | Value |
 |-------|-------|
-| Phase | Phase 1 (planning in progress) |
-| Plan | 7 draft plans (`01-01` through `01-07`) + `01-VALIDATION` |
-| Status | Phase 0 complete; Phase 1 plan set drafted and now being normalized to Phase 0 planning standards |
+| Phase | Phase 1 (execution in progress) |
+| Plan | `01-03` in progress; `01-01` and `01-02` complete |
+| Status | Phase 0 complete; Phase 1 Wave 1 complete, Wave 2 underway |
 | Progress | `[==                  ]` 1/7 phases complete (14%) |
-| Last action | Tightened the Phase 1 GSD plan set: added acceptance criteria, preflight assumptions, and clearer wallet/runtime contracts before execution. |
+| Last action | Reconciled native GSD execution state for Phase 1: added 01-01/01-02 summaries, marked Wave 1 complete, and continued 01-03 adapter work. |
 
 ## Phase Overview
 
 - [x] **Phase 0** — Scaffold + Sponsor Spikes ✓ (ACCT-03, EXEC-06)
-- [ ] **Phase 1** — Single Agent End-to-End (26 reqs across ACCT/AGNT/DECN/RISK/EXEC/AUDT)
+- [ ] **Phase 1** — Single Agent End-to-End (26 reqs across ACCT/AGNT/DECN/RISK/EXEC/AUDT) — Wave 1 complete, Wave 2 in progress
 - [ ] **Phase 2** — Second Agent + Cross-Agent Learning (InMemoryBus) (9 reqs across AGNT/LEARN)
 - [ ] **Phase 3** — Self-Reflection Loop (7 REFL reqs)
 - [ ] **Phase 4** — AXL Integration (LearningBus Swap) (LEARN-03, LEARN-09)
@@ -43,7 +43,7 @@
 | Hard constraints validated | 10/10 |
 | Plans drafted | 15 |
 | Plans approved | 8 |
-| Plans complete | 8 |
+| Plans complete | 10 |
 
 ## Accumulated Context
 
@@ -59,13 +59,13 @@
 - AXL for async post-trade learning sharing only, NO peer voting/quorum — adds latency + groupthink
 - Privy or Dynamic for email login (UI phase) — account abstraction is non-negotiable
 
-### Open Research Flags (resolve during phase planning)
+### Open Research Flags (resolve during phase execution)
 
 | Phase | Flag |
 |-------|------|
 | Phase 0 | Bun + 0G SDK compatibility (30-min spike — pre-resolved with Node sidecar fallback if needed) |
 | Phase 0 | KeeperHub workflow REST endpoint shapes (`docs.keeperhub.com` returned 403 to research; verify on first SDK call) |
-| Phase 1 | 0G `processResponse(chatID)` exact API surface (referenced but not crisply documented; verify endpoint signature) |
+| Phase 1 | 0G `processResponse(chatID)` exact API surface (verified in shared type pin + compute adapter; keep validating against live provider behavior) |
 | Phase 1 | KeeperHub Turnkey provisioning latency (no public timing data) |
 | Phase 4 | AXL daemon bootstrap — libp2p auto-discover vs manual peer key registration (first-install validation) |
 
@@ -102,9 +102,9 @@
 
 ### TODOs
 
-- Finish any remaining Phase 1 plan normalization gaps so `01-01` through `01-07` fully match Phase 0 GSD detail and sequencing standards
-- Confirm KeeperHub workflow IDs and wallet assumptions in `config/agents.json` before Phase 1 execution begins
-- Create `01-01` through `01-07` summaries only after execution starts; do not pre-create execution summaries during planning
+- Complete `01-03` Task 3: 0G storage adapter plus sidecar parity endpoints
+- Execute `01-04` through `01-06` under native GSD flow with microcommits and summaries
+- Reach `01-07` checkpoint with a real Phase 1 verification surface and then review the entire phase
 
 ### Blockers
 
@@ -114,10 +114,10 @@ None.
 
 | Field | Value |
 |-------|-------|
-| Last command | Phase 1 planning draft creation (2026-05-02) |
-| Last context window | Phase 0 completion verification + first-pass Phase 1 GSD planning |
-| Next command | Re-read the refined Phase 1 plans, confirm KeeperHub and wallet assumptions, then start Wave 1 execution |
-| Files in active context | PROJECT.md, REQUIREMENTS.md, ROADMAP.md, STATE.md, `phases/00-scaffold-sponsor-spikes/`, `phases/01-single-agent-end-to-end/`, config.json |
+| Last command | Native GSD Phase 1 execution reconciliation + Wave 2 continuation (2026-05-02) |
+| Last context window | Reconciled 01-01 and 01-02 into native GSD summaries; 01-03 Tasks 1-2 already committed |
+| Next command | Finish 01-03 storage + sidecar task, then execute 01-04 in the same flow |
+| Files in active context | PROJECT.md, REQUIREMENTS.md, ROADMAP.md, STATE.md, `phases/01-single-agent-end-to-end/`, config.json, packages/adapters, apps/og-sidecar |
 
 ## Files
 
@@ -145,11 +145,13 @@ None.
 - `.planning/phases/00-scaffold-sponsor-spikes/00-RESEARCH.md`
 - `.planning/phases/00-scaffold-sponsor-spikes/00-VALIDATION.md`
 
-### Phase 1 Plans (drafted)
+### Phase 1 Plans
 
-- `.planning/phases/01-single-agent-end-to-end/01-01-PLAN.md` — Wave 1: shared schemas + RiskEngine + cycle prompt
-- `.planning/phases/01-single-agent-end-to-end/01-02-PLAN.md` — Wave 1: API SQLite schema + internal events + activate/pause routes
-- `.planning/phases/01-single-agent-end-to-end/01-03-PLAN.md` — Wave 2: 0G adapters + token-bucket limiter
+- `.planning/phases/01-single-agent-end-to-end/01-01-PLAN.md` — Wave 1: shared schemas + RiskEngine + cycle prompt ✓
+- `.planning/phases/01-single-agent-end-to-end/01-01-SUMMARY.md` — completed summary for 01-01
+- `.planning/phases/01-single-agent-end-to-end/01-02-PLAN.md` — Wave 1: API SQLite schema + internal events + activate/pause routes ✓
+- `.planning/phases/01-single-agent-end-to-end/01-02-SUMMARY.md` — completed summary for 01-02
+- `.planning/phases/01-single-agent-end-to-end/01-03-PLAN.md` — Wave 2: 0G adapters + token-bucket limiter (in progress)
 - `.planning/phases/01-single-agent-end-to-end/01-04-PLAN.md` — Wave 2: Uniswap + KeeperHub adapters
 - `.planning/phases/01-single-agent-end-to-end/01-05-PLAN.md` — Wave 3: AgentRuntime FSM + HOLD/risk-block flows
 - `.planning/phases/01-single-agent-end-to-end/01-06-PLAN.md` — Wave 3: settlement + trade-record + audit-row persistence

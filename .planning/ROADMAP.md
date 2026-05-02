@@ -62,8 +62,8 @@
 6. Re-instantiating from `config/agents.json` produces the same agent identity (handle, wallet address, workflow IDs); the personality system prompt loads from `prompts/cycle.md` and is included in the 0G prompt body (AGNT-07, AGNT-08).
 
 **Plans**: 7 plans across 4 waves
-- [ ] 01-01-PLAN.md — Shared schemas + RiskEngine + cycle prompt (Wave 1, AGNT-07/08 + DECN-03 + RISK-01/02/03)
-- [ ] 01-02-PLAN.md — API SQLite schema + internal events + activate/pause routes (Wave 1, AGNT-04 + AUDT-01)
+- [x] 01-01-PLAN.md — Shared schemas + RiskEngine + cycle prompt (Wave 1, AGNT-07/08 + DECN-03 + RISK-01/02/03)
+- [x] 01-02-PLAN.md — API SQLite schema + internal events + activate/pause routes (Wave 1, AGNT-04 + AUDT-01)
 - [ ] 01-03-PLAN.md — 0G Compute/Storage adapters + token-bucket limiter (Wave 2, DECN-01/02/04/05/06)
 - [ ] 01-04-PLAN.md — Uniswap + KeeperHub adapters (Wave 2, EXEC-01/02/03/04/05)
 - [ ] 01-05-PLAN.md — AgentRuntime FSM + monitor heartbeat + HOLD/risk-block flows (Wave 3, AGNT-01/03/05/06 + DECN-01 + RISK-01/02/03)
@@ -171,7 +171,7 @@
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 0. Scaffold + Sponsor Spikes | 8/8 | Complete | Waves 1-6 done |
-| 1. Single Agent End-to-End | 0/7 | Planning drafted | 7 draft plans created |
+| 1. Single Agent End-to-End | 2/7 | Wave 2 in progress | 01-01 and 01-02 complete; 01-03 partially implemented |
 | 2. Second Agent + Cross-Agent Learning (InMemoryBus) | 0/0 | Not started | - |
 | 3. Self-Reflection Loop | 0/0 | Not started | - |
 | 4. AXL Integration (LearningBus Swap) | 0/0 | Not started | - |
