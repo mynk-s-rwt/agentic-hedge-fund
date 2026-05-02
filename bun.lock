@@ -75,6 +75,14 @@
         "@prima/shared": "workspace:*",
       },
     },
+    "packages/risk-engine": {
+      "name": "@prima/risk-engine",
+      "version": "0.0.0",
+      "dependencies": {
+        "@prima/shared": "workspace:*",
+        "zod": "^3.23",
+      },
+    },
     "packages/shared": {
       "name": "@prima/shared",
       "version": "0.0.0",
@@ -205,6 +213,8 @@
     "@prima/learning-bus": ["@prima/learning-bus@workspace:packages/learning-bus"],
 
     "@prima/og-sidecar": ["@prima/og-sidecar@workspace:apps/og-sidecar"],
+
+    "@prima/risk-engine": ["@prima/risk-engine@workspace:packages/risk-engine"],
 
     "@prima/scripts": ["@prima/scripts@workspace:scripts"],
 
