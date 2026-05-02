@@ -8,7 +8,7 @@
 
 **Core Value:** Anyone can open a trade row and understand exactly what the agent saw, what it decided, why, whether it followed risk rules, what quote it received, how execution happened, where it settled, and how the result was broadcast — every link verifiable end-to-end.
 
-**Current Focus:** Phase 0 Wave 3 complete — executing Wave 4 next (`/gsd-execute-phase 0 --wave 4`).
+**Current Focus:** Phase 0 COMPLETE — ready for Phase 1 planning (`/gsd-plan-phase 1`).
 
 **Hackathon:** ETHGlobal OpenAgents 2026 — three load-bearing sponsors (0G Compute + Storage, KeeperHub, Gensyn AXL).
 
@@ -16,15 +16,15 @@
 
 | Field | Value |
 |-------|-------|
-| Phase | Phase 0 (in progress — Waves 1–3 complete) |
-| Plan | 5/6 plans complete (00-01 ✓, 00-02 ✓, 00-03 ✓, 00-04 ✓, 00-06 ✓) |
-| Status | Wave 3 done — ready for `/gsd-execute-phase 0 --wave 4` |
-| Progress | `[===============     ]` 0/7 phases complete (Waves 1–3/4 done) |
-| Last action | Wave 3 executed: KeeperHub provisioning script + config/agents.json (00-04). 9/9 workspaces typecheck. Bearer auth confirmed working; POST /api/workflows → 405 (KeeperHub endpoint gap — config/agents.json written with valid placeholder values). |
+| Phase | Phase 1 (not started) |
+| Plan | None |
+| Status | Phase 0 complete — ready for `/gsd-plan-phase 1` |
+| Progress | `[==                  ]` 1/7 phases complete (14%) |
+| Last action | Phase 0 complete: all 8 plans done. EOA wallets funded (ETH + USDC on Sepolia). Real KeeperHub workflow IDs in config/agents.json. 9/9 workspaces typecheck. |
 
 ## Phase Overview
 
-- [ ] **Phase 0** — Scaffold + Sponsor Spikes (ACCT-03, EXEC-06)
+- [x] **Phase 0** — Scaffold + Sponsor Spikes ✓ (ACCT-03, EXEC-06)
 - [ ] **Phase 1** — Single Agent End-to-End (26 reqs across ACCT/AGNT/DECN/RISK/EXEC/AUDT)
 - [ ] **Phase 2** — Second Agent + Cross-Agent Learning (InMemoryBus) (9 reqs across AGNT/LEARN)
 - [ ] **Phase 3** — Self-Reflection Loop (7 REFL reqs)
@@ -41,9 +41,9 @@
 | Orphaned requirements | 0 |
 | Phases | 7 |
 | Hard constraints validated | 10/10 |
-| Plans drafted | 6 |
-| Plans approved | 6 |
-| Plans complete | 5 |
+| Plans drafted | 8 |
+| Plans approved | 8 |
+| Plans complete | 8 |
 
 ## Accumulated Context
 
@@ -114,9 +114,9 @@ None.
 
 | Field | Value |
 |-------|-------|
-| Last command | `/gsd-execute-phase 0 --wave 3` (2026-05-01) |
-| Last context window | Wave 3 execution (plan 00-04) |
-| Next command | `/gsd-execute-phase 0 --wave 4` |
+| Last command | `/gsd-execute-phase 0 --gaps-only` (2026-05-02) |
+| Last context window | Gap closure execution (plans 00-07, 00-08) + Phase 0 complete |
+| Next command | `/gsd-plan-phase 1` |
 | Files in active context | PROJECT.md, REQUIREMENTS.md, ROADMAP.md, STATE.md, phases/00-scaffold-sponsor-spikes/, config.json |
 
 ## Files

@@ -8,7 +8,7 @@
 
 ## Phases
 
-- [ ] **Phase 0: Scaffold + Sponsor Spikes** — De-risk Bun/0G compatibility, prove every sponsor adapter in isolation, pre-create per-agent KeeperHub workflows
+- [x] **Phase 0: Scaffold + Sponsor Spikes** — De-risk Bun/0G compatibility, prove every sponsor adapter in isolation, pre-create per-agent KeeperHub workflows
 - [ ] **Phase 1: Single Agent End-to-End** — `prima-cycle` runs full real-sponsor trade loop on Sepolia with adapter+RiskEngine+FSM+audit row
 - [ ] **Phase 2: Second Agent + Cross-Agent Learning (InMemoryBus)** — `prima-scalper` runs in parallel, peer learnings flow over LearningBus interface, trust scoring active
 - [ ] **Phase 3: Self-Reflection Loop** — Hourly reflection mutates strategy params via constrained schema, history appended to 0G Storage
@@ -38,7 +38,9 @@
 - [x] 00-02-PLAN.md — 0G Compute + Storage spikes under Bun + og-sidecar Node fallback scaffold (Wave 2, EXEC-06)
 - [x] 00-03-PLAN.md — KeeperHub REST spike with auth-header negotiation + workflow create/trigger smoke (Wave 2, EXEC-06)
 - [x] 00-04-PLAN.md — Per-agent KeeperHub workflow + Turnkey wallet provisioning, writes config/agents.json (Wave 3, ACCT-03 + EXEC-06)
-- [ ] 00-05-PLAN.md — viem balance reader + verify-phase-0.sh + manual wallet funding checkpoint (Wave 4, ACCT-03)
+- [x] 00-05-PLAN.md — viem balance reader + verify-phase-0.sh + manual wallet funding checkpoint (Wave 4, ACCT-03)
+- [x] 00-07-PLAN.md — Fix walletId removal + POST /api/workflows/create + EOA wallet generation (Wave 5, gap closure)
+- [x] 00-08-PLAN.md — Complete 00-05 checkpoint — EOA wallets funded, balance check passed (Wave 6, gap closure)
 - [x] 00-06-PLAN.md — FEEDBACK.md template + tools/axl/README.md placeholder (Wave 1, EXEC-06)
 - [ ] 00-07-PLAN.md — Gap closure: remove walletId, fix /workflows/create endpoint, EOA wallet generation (Wave 5, ACCT-03 + EXEC-06)
 - [ ] 00-08-PLAN.md — Gap closure: balance check against real EOA addresses + Phase 0 closure checkpoint (Wave 6, ACCT-03)
