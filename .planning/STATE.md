@@ -8,7 +8,7 @@
 
 **Core Value:** Anyone can open a trade row and understand exactly what the agent saw, what it decided, why, whether it followed risk rules, what quote it received, how execution happened, where it settled, and how the result was broadcast — every link verifiable end-to-end.
 
-**Current Focus:** Phase 0 COMPLETE — ready for Phase 1 planning (`/gsd-plan-phase 1`).
+**Current Focus:** Phase 1 planning refinement — tightening the drafted GSD plan set so execution can start against a stricter contract.
 
 **Hackathon:** ETHGlobal OpenAgents 2026 — three load-bearing sponsors (0G Compute + Storage, KeeperHub, Gensyn AXL).
 
@@ -16,11 +16,11 @@
 
 | Field | Value |
 |-------|-------|
-| Phase | Phase 1 (not started) |
-| Plan | None |
-| Status | Phase 0 complete — ready for `/gsd-plan-phase 1` |
+| Phase | Phase 1 (planning in progress) |
+| Plan | 7 draft plans (`01-01` through `01-07`) + `01-VALIDATION` |
+| Status | Phase 0 complete; Phase 1 plan set drafted and now being normalized to Phase 0 planning standards |
 | Progress | `[==                  ]` 1/7 phases complete (14%) |
-| Last action | Phase 0 complete: all 8 plans done. EOA wallets funded (ETH + USDC on Sepolia). Real KeeperHub workflow IDs in config/agents.json. 9/9 workspaces typecheck. |
+| Last action | Tightened the Phase 1 GSD plan set: added acceptance criteria, preflight assumptions, and clearer wallet/runtime contracts before execution. |
 
 ## Phase Overview
 
@@ -41,7 +41,7 @@
 | Orphaned requirements | 0 |
 | Phases | 7 |
 | Hard constraints validated | 10/10 |
-| Plans drafted | 8 |
+| Plans drafted | 15 |
 | Plans approved | 8 |
 | Plans complete | 8 |
 
@@ -102,9 +102,9 @@
 
 ### TODOs
 
-- During Phase 0 Wave 2: verify Bun + 0G SDK compatibility (spike; Node sidecar fallback pre-defined if needed)
-- During Phase 0 Wave 2: verify KeeperHub workflow REST endpoint shapes on first SDK call
-- During Phase 0 Wave 3: pre-create KeeperHub workflows + fund Turnkey wallets BEFORE Phase 1 starts
+- Finish any remaining Phase 1 plan normalization gaps so `01-01` through `01-07` fully match Phase 0 GSD detail and sequencing standards
+- Confirm KeeperHub workflow IDs and wallet assumptions in `config/agents.json` before Phase 1 execution begins
+- Create `01-01` through `01-07` summaries only after execution starts; do not pre-create execution summaries during planning
 
 ### Blockers
 
@@ -114,10 +114,10 @@ None.
 
 | Field | Value |
 |-------|-------|
-| Last command | `/gsd-execute-phase 0 --gaps-only` (2026-05-02) |
-| Last context window | Gap closure execution (plans 00-07, 00-08) + Phase 0 complete |
-| Next command | `/gsd-plan-phase 1` |
-| Files in active context | PROJECT.md, REQUIREMENTS.md, ROADMAP.md, STATE.md, phases/00-scaffold-sponsor-spikes/, config.json |
+| Last command | Phase 1 planning draft creation (2026-05-02) |
+| Last context window | Phase 0 completion verification + first-pass Phase 1 GSD planning |
+| Next command | Re-read the refined Phase 1 plans, confirm KeeperHub and wallet assumptions, then start Wave 1 execution |
+| Files in active context | PROJECT.md, REQUIREMENTS.md, ROADMAP.md, STATE.md, `phases/00-scaffold-sponsor-spikes/`, `phases/01-single-agent-end-to-end/`, config.json |
 
 ## Files
 
@@ -134,7 +134,7 @@ None.
 - `.planning/research/FEATURES.md`
 - `.planning/config.json`
 
-### Phase 0 Plans (ready for execution)
+### Phase 0 Plans (completed)
 
 - `.planning/phases/00-scaffold-sponsor-spikes/00-01-PLAN.md` — Wave 1: Bun monorepo skeleton
 - `.planning/phases/00-scaffold-sponsor-spikes/00-02-PLAN.md` — Wave 2: 0G Compute + Storage spikes
@@ -145,6 +145,17 @@ None.
 - `.planning/phases/00-scaffold-sponsor-spikes/00-RESEARCH.md`
 - `.planning/phases/00-scaffold-sponsor-spikes/00-VALIDATION.md`
 
+### Phase 1 Plans (drafted)
+
+- `.planning/phases/01-single-agent-end-to-end/01-01-PLAN.md` — Wave 1: shared schemas + RiskEngine + cycle prompt
+- `.planning/phases/01-single-agent-end-to-end/01-02-PLAN.md` — Wave 1: API SQLite schema + internal events + activate/pause routes
+- `.planning/phases/01-single-agent-end-to-end/01-03-PLAN.md` — Wave 2: 0G adapters + token-bucket limiter
+- `.planning/phases/01-single-agent-end-to-end/01-04-PLAN.md` — Wave 2: Uniswap + KeeperHub adapters
+- `.planning/phases/01-single-agent-end-to-end/01-05-PLAN.md` — Wave 3: AgentRuntime FSM + HOLD/risk-block flows
+- `.planning/phases/01-single-agent-end-to-end/01-06-PLAN.md` — Wave 3: settlement + trade-record + audit-row persistence
+- `.planning/phases/01-single-agent-end-to-end/01-07-PLAN.md` — Wave 4: app wiring + seed + Phase 1 verification
+- `.planning/phases/01-single-agent-end-to-end/01-VALIDATION.md`
+
 ---
 *State initialized: 2026-04-30*
-*Last updated: 2026-05-01 — repaired stale fields after Phase 0 plan creation*
+*Last updated: 2026-05-02 — Phase 1 plan set refined after Phase 0 completion*

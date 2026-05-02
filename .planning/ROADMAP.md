@@ -42,8 +42,6 @@
 - [x] 00-07-PLAN.md — Fix walletId removal + POST /api/workflows/create + EOA wallet generation (Wave 5, gap closure)
 - [x] 00-08-PLAN.md — Complete 00-05 checkpoint — EOA wallets funded, balance check passed (Wave 6, gap closure)
 - [x] 00-06-PLAN.md — FEEDBACK.md template + tools/axl/README.md placeholder (Wave 1, EXEC-06)
-- [ ] 00-07-PLAN.md — Gap closure: remove walletId, fix /workflows/create endpoint, EOA wallet generation (Wave 5, ACCT-03 + EXEC-06)
-- [ ] 00-08-PLAN.md — Gap closure: balance check against real EOA addresses + Phase 0 closure checkpoint (Wave 6, ACCT-03)
 
 ---
 
@@ -63,7 +61,14 @@
 5. The 0G Compute adapter is gated by a token-bucket limiter (≤30 req/min sustained, ≤5 burst, ≤5 concurrent) and a 429 returns the cached previous decision marked `inference_rate_limited` rather than aborting the tick (DECN-06).
 6. Re-instantiating from `config/agents.json` produces the same agent identity (handle, wallet address, workflow IDs); the personality system prompt loads from `prompts/cycle.md` and is included in the 0G prompt body (AGNT-07, AGNT-08).
 
-**Plans**: TBD
+**Plans**: 7 plans across 4 waves
+- [ ] 01-01-PLAN.md — Shared schemas + RiskEngine + cycle prompt (Wave 1, AGNT-07/08 + DECN-03 + RISK-01/02/03)
+- [ ] 01-02-PLAN.md — API SQLite schema + internal events + activate/pause routes (Wave 1, AGNT-04 + AUDT-01)
+- [ ] 01-03-PLAN.md — 0G Compute/Storage adapters + token-bucket limiter (Wave 2, DECN-01/02/04/05/06)
+- [ ] 01-04-PLAN.md — Uniswap + KeeperHub adapters (Wave 2, EXEC-01/02/03/04/05)
+- [ ] 01-05-PLAN.md — AgentRuntime FSM + monitor heartbeat + HOLD/risk-block flows (Wave 3, AGNT-01/03/05/06 + DECN-01 + RISK-01/02/03)
+- [ ] 01-06-PLAN.md — Settlement + trade record + audit-row persistence (Wave 3, EXEC-01/02/03/04/05 + AUDT-01/03)
+- [ ] 01-07-PLAN.md — app wiring + seed + Phase 1 verification contract (Wave 4, ACCT-01/02/04/05 + AGNT-01/04/06 + DECN-06 + AUDT-01)
 
 ---
 
@@ -165,8 +170,8 @@
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 0. Scaffold + Sponsor Spikes | 0/0 | Not started | - |
-| 1. Single Agent End-to-End | 0/0 | Not started | - |
+| 0. Scaffold + Sponsor Spikes | 8/8 | Complete | Waves 1-6 done |
+| 1. Single Agent End-to-End | 0/7 | Planning drafted | 7 draft plans created |
 | 2. Second Agent + Cross-Agent Learning (InMemoryBus) | 0/0 | Not started | - |
 | 3. Self-Reflection Loop | 0/0 | Not started | - |
 | 4. AXL Integration (LearningBus Swap) | 0/0 | Not started | - |
@@ -210,4 +215,4 @@
 
 ---
 *Roadmap created: 2026-04-30 from REQUIREMENTS.md (53 v1) + research SUMMARY.md proposed structure*
-*Next: `/gsd:plan-phase 0`*
+*Next: finalize and approve the Phase 1 plan set, then execute Wave 1*
