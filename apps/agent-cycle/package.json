@@ -11,6 +11,7 @@
   "dependencies": {
     "@prima/shared": "workspace:*",
     "@prima/agent-runtime": "workspace:*",
-    "@prima/adapters": "workspace:*"
+    "@prima/adapters": "workspace:*",
+    "@prima/risk-engine": "workspace:*"
   }
 }
