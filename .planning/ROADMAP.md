@@ -67,7 +67,7 @@
 - [x] 01-03-PLAN.md — 0G Compute/Storage adapters + token-bucket limiter (Wave 2, DECN-01/02/04/05/06)
 - [x] 01-04-PLAN.md — Uniswap + KeeperHub adapters (Wave 2, EXEC-01/02/03/04/05)
 - [x] 01-05-PLAN.md — AgentRuntime FSM + monitor heartbeat + HOLD/risk-block flows (Wave 3, AGNT-01/03/05/06 + DECN-01 + RISK-01/02/03)
-- [ ] 01-06-PLAN.md — Settlement + trade record + audit-row persistence (Wave 3, EXEC-01/02/03/04/05 + AUDT-01/03)
+- [x] 01-06-PLAN.md — Settlement + trade record + audit-row persistence (Wave 3, EXEC-01/02/03/04/05 + AUDT-01/03)
 - [ ] 01-07-PLAN.md — app wiring + seed + Phase 1 verification contract (Wave 4, ACCT-01/02/04/05 + AGNT-01/04/06 + DECN-06 + AUDT-01)
 
 ---
@@ -171,7 +171,7 @@
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 0. Scaffold + Sponsor Spikes | 8/8 | Complete | Waves 1-6 done |
-| 1. Single Agent End-to-End | 5/7 | Wave 3 in progress | 01-01 through 01-05 complete; 01-06 next |
+| 1. Single Agent End-to-End | 6/7 | Wave 4 next | 01-01 through 01-06 complete; 01-07 next |
 | 2. Second Agent + Cross-Agent Learning (InMemoryBus) | 0/0 | Not started | - |
 | 3. Self-Reflection Loop | 0/0 | Not started | - |
 | 4. AXL Integration (LearningBus Swap) | 0/0 | Not started | - |

@@ -8,7 +8,7 @@
 
 **Core Value:** Anyone can open a trade row and understand exactly what the agent saw, what it decided, why, whether it followed risk rules, what quote it received, how execution happened, where it settled, and how the result was broadcast — every link verifiable end-to-end.
 
-**Current Focus:** Phase 1 execution — Wave 3 is in progress after 01-05; 01-06 now extends runtime into settlement and audit persistence.
+**Current Focus:** Phase 1 execution — Wave 3 is complete after 01-06; Wave 4 begins with app wiring and Phase 1 verification in 01-07.
 
 **Hackathon:** ETHGlobal OpenAgents 2026 — three load-bearing sponsors (0G Compute + Storage, KeeperHub, Gensyn AXL).
 
@@ -17,15 +17,15 @@
 | Field | Value |
 |-------|-------|
 | Phase | Phase 1 (execution in progress) |
-| Plan | `01-06` next; `01-01` through `01-05` complete |
-| Status | Phase 0 complete; Phase 1 Wave 1 and Wave 2 complete, Wave 3 in progress |
+| Plan | `01-07` next; `01-01` through `01-06` complete |
+| Status | Phase 0 complete; Phase 1 Wave 1, Wave 2, and Wave 3 complete; Wave 4 next |
 | Progress | `[==                  ]` 1/7 phases complete (14%) |
-| Last action | Completed 01-05: runtime FSM, monitor/signal/risk loop, and API event client verified across the workspace; next active plan is 01-06. |
+| Last action | Completed 01-06: runtime settlement path, KV writes, trade-record upload, and API audit-row projection verified across the workspace; next active plan is 01-07. |
 
 ## Phase Overview
 
 - [x] **Phase 0** — Scaffold + Sponsor Spikes ✓ (ACCT-03, EXEC-06)
-- [ ] **Phase 1** — Single Agent End-to-End (26 reqs across ACCT/AGNT/DECN/RISK/EXEC/AUDT) — Wave 1 and Wave 2 complete, Wave 3 in progress
+- [ ] **Phase 1** — Single Agent End-to-End (26 reqs across ACCT/AGNT/DECN/RISK/EXEC/AUDT) — Wave 1 through Wave 3 complete, Wave 4 next
 - [ ] **Phase 2** — Second Agent + Cross-Agent Learning (InMemoryBus) (9 reqs across AGNT/LEARN)
 - [ ] **Phase 3** — Self-Reflection Loop (7 REFL reqs)
 - [ ] **Phase 4** — AXL Integration (LearningBus Swap) (LEARN-03, LEARN-09)
@@ -43,7 +43,7 @@
 | Hard constraints validated | 10/10 |
 | Plans drafted | 15 |
 | Plans approved | 8 |
-| Plans complete | 13 |
+| Plans complete | 14 |
 
 ## Accumulated Context
 
@@ -102,7 +102,7 @@
 
 ### TODOs
 
-- Execute `01-06` under native GSD flow with microcommits and summary
+- Execute `01-07` under native GSD flow, then run the full Phase 1 validation and review
 - Confirm the runtime env surface now includes `OG_FLOW_ADDRESS` for direct 0G KV writes before 01-06/01-07 integration
 - Reach `01-07` checkpoint with a real Phase 1 verification surface and then review the entire phase
 
@@ -114,9 +114,9 @@ None.
 
 | Field | Value |
 |-------|-------|
-| Last command | Completed native GSD execution for 01-05 and verified the full workspace typecheck (2026-05-02) |
-| Last context window | 01-05 closed with runtime FSM, event client, and WETH-correct monitor balances; next plan is settlement and audit persistence |
-| Next command | Execute 01-06 (Settlement + trade record + audit-row persistence) in Wave 3 |
+| Last command | Completed native GSD execution for 01-06 and verified the full workspace typecheck (2026-05-02) |
+| Last context window | 01-06 closed with runtime settlement, 0G KV writes, trade-record uploads, and SQLite audit-row projection; next plan is app wiring and manual verification |
+| Next command | Execute 01-07 (app wiring + seed + Phase 1 verification contract) in Wave 4 |
 | Files in active context | PROJECT.md, REQUIREMENTS.md, ROADMAP.md, STATE.md, `phases/01-single-agent-end-to-end/`, config.json, packages/adapters, packages/agent-runtime, apps/api |
 
 ## Files
@@ -157,10 +157,11 @@ None.
 - `.planning/phases/01-single-agent-end-to-end/01-04-SUMMARY.md` — completed summary for 01-04
 - `.planning/phases/01-single-agent-end-to-end/01-05-PLAN.md` — Wave 3: AgentRuntime FSM + HOLD/risk-block flows ✓
 - `.planning/phases/01-single-agent-end-to-end/01-05-SUMMARY.md` — completed summary for 01-05
-- `.planning/phases/01-single-agent-end-to-end/01-06-PLAN.md` — Wave 3: settlement + trade-record + audit-row persistence
+- `.planning/phases/01-single-agent-end-to-end/01-06-PLAN.md` — Wave 3: settlement + trade-record + audit-row persistence ✓
+- `.planning/phases/01-single-agent-end-to-end/01-06-SUMMARY.md` — completed summary for 01-06
 - `.planning/phases/01-single-agent-end-to-end/01-07-PLAN.md` — Wave 4: app wiring + seed + Phase 1 verification
 - `.planning/phases/01-single-agent-end-to-end/01-VALIDATION.md`
 
 ---
 *State initialized: 2026-04-30*
-*Last updated: 2026-05-02 — Phase 1 Wave 3 advanced through 01-05*
+*Last updated: 2026-05-02 — Phase 1 Wave 3 completed through 01-06*
