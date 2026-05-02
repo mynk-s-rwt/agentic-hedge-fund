@@ -8,7 +8,7 @@
 
 **Core Value:** Anyone can open a trade row and understand exactly what the agent saw, what it decided, why, whether it followed risk rules, what quote it received, how execution happened, where it settled, and how the result was broadcast — every link verifiable end-to-end.
 
-**Current Focus:** Phase 1 execution — Wave 3 is complete after 01-06; Wave 4 begins with app wiring and Phase 1 verification in 01-07.
+**Current Focus:** Phase 1 implementation is complete through 01-07; the active work is now manual validation and review of the sponsor-backed gate.
 
 **Hackathon:** ETHGlobal OpenAgents 2026 — three load-bearing sponsors (0G Compute + Storage, KeeperHub, Gensyn AXL).
 
@@ -16,16 +16,16 @@
 
 | Field | Value |
 |-------|-------|
-| Phase | Phase 1 (execution in progress) |
-| Plan | `01-07` next; `01-01` through `01-06` complete |
-| Status | Phase 0 complete; Phase 1 Wave 1, Wave 2, and Wave 3 complete; Wave 4 next |
+| Phase | Phase 1 (manual validation pending) |
+| Plan | `01-07` implemented; all `01-*` plans now have summaries |
+| Status | Phase 0 complete; Phase 1 implementation complete; sponsor/manual validation still pending |
 | Progress | `[==                  ]` 1/7 phases complete (14%) |
-| Last action | Completed 01-06: runtime settlement path, KV writes, trade-record upload, and API audit-row projection verified across the workspace; next active plan is 01-07. |
+| Last action | Completed 01-07 implementation: real app wiring, deterministic seed path, and Phase 1 quick/full verifier landed; `quick` passes, `full` remains blocked by sponsor evidence, RPC reachability, local-listener sandbox limits, and missing manual trade evidence. |
 
 ## Phase Overview
 
 - [x] **Phase 0** — Scaffold + Sponsor Spikes ✓ (ACCT-03, EXEC-06)
-- [ ] **Phase 1** — Single Agent End-to-End (26 reqs across ACCT/AGNT/DECN/RISK/EXEC/AUDT) — Wave 1 through Wave 3 complete, Wave 4 next
+- [ ] **Phase 1** — Single Agent End-to-End (26 reqs across ACCT/AGNT/DECN/RISK/EXEC/AUDT) — all plans implemented; manual sign-off pending
 - [ ] **Phase 2** — Second Agent + Cross-Agent Learning (InMemoryBus) (9 reqs across AGNT/LEARN)
 - [ ] **Phase 3** — Self-Reflection Loop (7 REFL reqs)
 - [ ] **Phase 4** — AXL Integration (LearningBus Swap) (LEARN-03, LEARN-09)
@@ -43,7 +43,7 @@
 | Hard constraints validated | 10/10 |
 | Plans drafted | 15 |
 | Plans approved | 8 |
-| Plans complete | 14 |
+| Plans complete | 15 |
 
 ## Accumulated Context
 
@@ -102,22 +102,27 @@
 
 ### TODOs
 
-- Execute `01-07` under native GSD flow, then run the full Phase 1 validation and review
-- Confirm the runtime env surface now includes `OG_FLOW_ADDRESS` for direct 0G KV writes before 01-06/01-07 integration
-- Reach `01-07` checkpoint with a real Phase 1 verification surface and then review the entire phase
+- Run the full Phase 0 gate with a working Sepolia RPC so the preflight can succeed again
+- Collect `logs/phase-1/compute-ready.log` and `logs/phase-1/storage-ready.log` using the JSON contracts defined in `01-VALIDATION.md`
+- Produce the manual Phase 1 SQLite evidence: one HOLD, three distinct risk-blocked cases, one settled swap, and one joined audit row
+- Rerun `bash scripts/verify-phase-1.sh full` in an environment that allows local listeners so the API/agent boot checks can execute honestly
+- Perform the final Phase 1 review after the above gates are green
 
 ### Blockers
 
-None.
+- Current Sepolia RPC reachability breaks `bash scripts/verify-phase-0.sh full`
+- `logs/phase-1/compute-ready.log` and `logs/phase-1/storage-ready.log` do not exist yet
+- This sandbox cannot start even a trivial local Bun server, so the `full` verifier cannot complete the API/agent boot checks here
+- No manual Phase 1 trade evidence has been recorded in SQLite yet
 
 ## Session Continuity
 
 | Field | Value |
 |-------|-------|
-| Last command | Completed native GSD execution for 01-06 and verified the full workspace typecheck (2026-05-02) |
-| Last context window | 01-06 closed with runtime settlement, 0G KV writes, trade-record uploads, and SQLite audit-row projection; next plan is app wiring and manual verification |
-| Next command | Execute 01-07 (app wiring + seed + Phase 1 verification contract) in Wave 4 |
-| Files in active context | PROJECT.md, REQUIREMENTS.md, ROADMAP.md, STATE.md, `phases/01-single-agent-end-to-end/`, config.json, packages/adapters, packages/agent-runtime, apps/api |
+| Last command | Completed native GSD execution for 01-07 and verified `bash scripts/verify-phase-1.sh quick`; `full` remains red for external/manual reasons (2026-05-02) |
+| Last context window | 01-07 closed with the real agent entrypoint, seed routine, and Phase 1 verification gate; next work is manual validation and review rather than more implementation |
+| Next command | Clear the remaining Phase 1 sponsor/manual blockers, rerun `bash scripts/verify-phase-1.sh full`, then review the phase |
+| Files in active context | PROJECT.md, REQUIREMENTS.md, ROADMAP.md, STATE.md, `phases/01-single-agent-end-to-end/`, config.json, apps/agent-cycle, apps/api, scripts/verify-phase-1.sh |
 
 ## Files
 
@@ -159,9 +164,10 @@ None.
 - `.planning/phases/01-single-agent-end-to-end/01-05-SUMMARY.md` — completed summary for 01-05
 - `.planning/phases/01-single-agent-end-to-end/01-06-PLAN.md` — Wave 3: settlement + trade-record + audit-row persistence ✓
 - `.planning/phases/01-single-agent-end-to-end/01-06-SUMMARY.md` — completed summary for 01-06
-- `.planning/phases/01-single-agent-end-to-end/01-07-PLAN.md` — Wave 4: app wiring + seed + Phase 1 verification
+- `.planning/phases/01-single-agent-end-to-end/01-07-PLAN.md` — Wave 4: app wiring + seed + Phase 1 verification ✓
+- `.planning/phases/01-single-agent-end-to-end/01-07-SUMMARY.md` — completed summary for 01-07
 - `.planning/phases/01-single-agent-end-to-end/01-VALIDATION.md`
 
 ---
 *State initialized: 2026-04-30*
-*Last updated: 2026-05-02 — Phase 1 Wave 3 completed through 01-06*
+*Last updated: 2026-05-02 — Phase 1 implementation completed through 01-07; manual validation still pending*

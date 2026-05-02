@@ -9,7 +9,7 @@
 ## Phases
 
 - [x] **Phase 0: Scaffold + Sponsor Spikes** — De-risk Bun/0G compatibility, prove every sponsor adapter in isolation, pre-create per-agent KeeperHub workflows
-- [ ] **Phase 1: Single Agent End-to-End** — `prima-cycle` runs full real-sponsor trade loop on Sepolia with adapter+RiskEngine+FSM+audit row
+- [ ] **Phase 1: Single Agent End-to-End** — implementation complete; manual sponsor-backed validation still required before sign-off
 - [ ] **Phase 2: Second Agent + Cross-Agent Learning (InMemoryBus)** — `prima-scalper` runs in parallel, peer learnings flow over LearningBus interface, trust scoring active
 - [ ] **Phase 3: Self-Reflection Loop** — Hourly reflection mutates strategy params via constrained schema, history appended to 0G Storage
 - [ ] **Phase 4: AXL Integration (LearningBus Swap)** — Real Gensyn AXL daemons replace InMemoryBus with zero agent-runtime code change
@@ -68,7 +68,7 @@
 - [x] 01-04-PLAN.md — Uniswap + KeeperHub adapters (Wave 2, EXEC-01/02/03/04/05)
 - [x] 01-05-PLAN.md — AgentRuntime FSM + monitor heartbeat + HOLD/risk-block flows (Wave 3, AGNT-01/03/05/06 + DECN-01 + RISK-01/02/03)
 - [x] 01-06-PLAN.md — Settlement + trade record + audit-row persistence (Wave 3, EXEC-01/02/03/04/05 + AUDT-01/03)
-- [ ] 01-07-PLAN.md — app wiring + seed + Phase 1 verification contract (Wave 4, ACCT-01/02/04/05 + AGNT-01/04/06 + DECN-06 + AUDT-01)
+- [x] 01-07-PLAN.md — app wiring + seed + Phase 1 verification contract (Wave 4, ACCT-01/02/04/05 + AGNT-01/04/06 + DECN-06 + AUDT-01)
 
 ---
 
@@ -171,7 +171,7 @@
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 0. Scaffold + Sponsor Spikes | 8/8 | Complete | Waves 1-6 done |
-| 1. Single Agent End-to-End | 6/7 | Wave 4 next | 01-01 through 01-06 complete; 01-07 next |
+| 1. Single Agent End-to-End | 7/7 | Implementation complete; manual gate pending | All 01 plans implemented; sponsor/manual validation still red |
 | 2. Second Agent + Cross-Agent Learning (InMemoryBus) | 0/0 | Not started | - |
 | 3. Self-Reflection Loop | 0/0 | Not started | - |
 | 4. AXL Integration (LearningBus Swap) | 0/0 | Not started | - |
@@ -215,4 +215,4 @@
 
 ---
 *Roadmap created: 2026-04-30 from REQUIREMENTS.md (53 v1) + research SUMMARY.md proposed structure*
-*Next: finalize and approve the Phase 1 plan set, then execute Wave 1*
+*Next: clear the Phase 1 manual validation gate, then review/sign off the phase before starting Phase 2*
