@@ -3,15 +3,18 @@ import { z } from 'zod';
 /**
  * Per-agent identity + KeeperHub binding + AXL port assignment.
  *
- * Populated in Phase 0 by `scripts/provision-agents.ts`. Validated at boot in
- * Phase 1 by every consumer. Pitfall #19 (two agents share a wallet) is
- * enforced by the .refine() check below.
+ * walletAddress: locally-generated EOA (agent identity and signing key).
+ * keeperHubWalletAddress: KeeperHub org-level shared wallet (gas/tx submission via KeeperHub).
+ * Both populated in Phase 0 by `scripts/provision-agents.ts`.
+ *
+ * Pitfall #19 (two agents share a wallet) enforced by the .refine() check below.
+ * Pitfall #14 (duplicate AXL ports) enforced by second .refine() check.
  */
 export const AgentSchema = z.object({
   handle: z.string().min(1),
   style: z.enum(['cycle', 'scalper']),
-  walletId: z.string().min(1),
   walletAddress: z.string().regex(/^0x[a-fA-F0-9]{40}$/, 'Must be a valid 0x-prefixed EVM address'),
+  keeperHubWalletAddress: z.string().regex(/^0x[a-fA-F0-9]{40}$/, 'Must be a valid 0x-prefixed EVM address'),
   tradeWorkflowId: z.string().min(1),
   reflectWorkflowId: z.string().min(1),
   axlPort: z.number().int().min(9000).max(9100),
