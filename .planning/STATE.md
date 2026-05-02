@@ -8,7 +8,7 @@
 
 **Core Value:** Anyone can open a trade row and understand exactly what the agent saw, what it decided, why, whether it followed risk rules, what quote it received, how execution happened, where it settled, and how the result was broadcast — every link verifiable end-to-end.
 
-**Current Focus:** Phase 1 execution — Wave 2 continues with 01-04 next after completing 01-03 adapter and sidecar work.
+**Current Focus:** Phase 1 execution — Wave 2 is complete after 01-04; Wave 3 begins with 01-05 runtime assembly.
 
 **Hackathon:** ETHGlobal OpenAgents 2026 — three load-bearing sponsors (0G Compute + Storage, KeeperHub, Gensyn AXL).
 
@@ -17,15 +17,15 @@
 | Field | Value |
 |-------|-------|
 | Phase | Phase 1 (execution in progress) |
-| Plan | `01-04` next; `01-01` through `01-03` complete |
-| Status | Phase 0 complete; Phase 1 Wave 1 complete, Wave 2 partially complete |
+| Plan | `01-05` next; `01-01` through `01-04` complete |
+| Status | Phase 0 complete; Phase 1 Wave 1 and Wave 2 complete, Wave 3 next |
 | Progress | `[==                  ]` 1/7 phases complete (14%) |
-| Last action | Completed 01-03: limiter, compute adapter, storage adapter, and storage sidecar parity; next active plan is 01-04. |
+| Last action | Completed 01-04: Uniswap and KeeperHub adapters verified, with a live KeeperHub trigger/poll proof captured for `prima-cycle`; next active plan is 01-05. |
 
 ## Phase Overview
 
 - [x] **Phase 0** — Scaffold + Sponsor Spikes ✓ (ACCT-03, EXEC-06)
-- [ ] **Phase 1** — Single Agent End-to-End (26 reqs across ACCT/AGNT/DECN/RISK/EXEC/AUDT) — Wave 1 complete, Wave 2 in progress
+- [ ] **Phase 1** — Single Agent End-to-End (26 reqs across ACCT/AGNT/DECN/RISK/EXEC/AUDT) — Wave 1 and Wave 2 complete, Wave 3 next
 - [ ] **Phase 2** — Second Agent + Cross-Agent Learning (InMemoryBus) (9 reqs across AGNT/LEARN)
 - [ ] **Phase 3** — Self-Reflection Loop (7 REFL reqs)
 - [ ] **Phase 4** — AXL Integration (LearningBus Swap) (LEARN-03, LEARN-09)
@@ -43,7 +43,7 @@
 | Hard constraints validated | 10/10 |
 | Plans drafted | 15 |
 | Plans approved | 8 |
-| Plans complete | 11 |
+| Plans complete | 12 |
 
 ## Accumulated Context
 
@@ -66,7 +66,7 @@
 | Phase 0 | Bun + 0G SDK compatibility (30-min spike — pre-resolved with Node sidecar fallback if needed) |
 | Phase 0 | KeeperHub workflow REST endpoint shapes (`docs.keeperhub.com` returned 403 to research; verify on first SDK call) |
 | Phase 1 | 0G `processResponse(chatID)` exact API surface (verified in shared type pin + compute adapter; keep validating against live provider behavior) |
-| Phase 1 | KeeperHub Turnkey provisioning latency (no public timing data) |
+| Phase 1 | KeeperHub execution endpoint drift vs docs/examples (live adapter now pinned with fallback; keep re-validating before demo) |
 | Phase 4 | AXL daemon bootstrap — libp2p auto-discover vs manual peer key registration (first-install validation) |
 
 ### Critical Pitfalls (top 8 — full set in research/PITFALLS.md)
@@ -102,7 +102,7 @@
 
 ### TODOs
 
-- Execute `01-04` through `01-06` under native GSD flow with microcommits and summaries
+- Execute `01-05` through `01-06` under native GSD flow with microcommits and summaries
 - Confirm the runtime env surface now includes `OG_FLOW_ADDRESS` for direct 0G KV writes before 01-06/01-07 integration
 - Reach `01-07` checkpoint with a real Phase 1 verification surface and then review the entire phase
 
@@ -114,10 +114,10 @@ None.
 
 | Field | Value |
 |-------|-------|
-| Last command | Completed native GSD execution for 01-03 and prepared handoff to 01-04 (2026-05-02) |
-| Last context window | 01-03 closed with summary and three task commits; next plan is execution adapters |
-| Next command | Execute 01-04 (Uniswap + KeeperHub adapters) in Wave 2 |
-| Files in active context | PROJECT.md, REQUIREMENTS.md, ROADMAP.md, STATE.md, `phases/01-single-agent-end-to-end/`, config.json, packages/adapters, apps/og-sidecar |
+| Last command | Completed native GSD execution for 01-04 and captured a live KeeperHub proof artifact (2026-05-02) |
+| Last context window | 01-04 closed with execution adapters, a route-shape correction, and a real trigger/poll proof; next plan is runtime assembly |
+| Next command | Execute 01-05 (AgentRuntime FSM + monitor heartbeat + HOLD/risk-block flows) in Wave 3 |
+| Files in active context | PROJECT.md, REQUIREMENTS.md, ROADMAP.md, STATE.md, `phases/01-single-agent-end-to-end/`, config.json, packages/adapters, packages/agent-runtime, apps/api |
 
 ## Files
 
@@ -153,7 +153,8 @@ None.
 - `.planning/phases/01-single-agent-end-to-end/01-02-SUMMARY.md` — completed summary for 01-02
 - `.planning/phases/01-single-agent-end-to-end/01-03-PLAN.md` — Wave 2: 0G adapters + token-bucket limiter ✓
 - `.planning/phases/01-single-agent-end-to-end/01-03-SUMMARY.md` — completed summary for 01-03
-- `.planning/phases/01-single-agent-end-to-end/01-04-PLAN.md` — Wave 2: Uniswap + KeeperHub adapters
+- `.planning/phases/01-single-agent-end-to-end/01-04-PLAN.md` — Wave 2: Uniswap + KeeperHub adapters ✓
+- `.planning/phases/01-single-agent-end-to-end/01-04-SUMMARY.md` — completed summary for 01-04
 - `.planning/phases/01-single-agent-end-to-end/01-05-PLAN.md` — Wave 3: AgentRuntime FSM + HOLD/risk-block flows
 - `.planning/phases/01-single-agent-end-to-end/01-06-PLAN.md` — Wave 3: settlement + trade-record + audit-row persistence
 - `.planning/phases/01-single-agent-end-to-end/01-07-PLAN.md` — Wave 4: app wiring + seed + Phase 1 verification
@@ -161,4 +162,4 @@ None.
 
 ---
 *State initialized: 2026-04-30*
-*Last updated: 2026-05-02 — Phase 1 plan set refined after Phase 0 completion*
+*Last updated: 2026-05-02 — Phase 1 Wave 2 completed through 01-04*
