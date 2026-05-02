@@ -2,7 +2,7 @@
   "prima-cycle": {
     "handle": "prima-cycle",
     "style": "cycle",
-    "walletAddress": "0x5Ee4bA16c00D342b1b1e3168FA3e25e363E1C427",
+    "walletAddress": "0xB7Dd41A533bF863B46DeA6f6Cb6E81c81156452C",
     "keeperHubWalletAddress": "0xaffac0599e1f31ab3e2d78ecc8861b91bc70f66c",
     "tradeWorkflowId": "8c5ynm9ch8wyz9eijb66a",
     "reflectWorkflowId": "9xvvmszd7r4sj4fwf8ag8",
@@ -12,7 +12,7 @@
   "prima-scalper": {
     "handle": "prima-scalper",
     "style": "scalper",
-    "walletAddress": "0x6316F56fcA4BeCC668Deb031bE919d17284Cbc73",
+    "walletAddress": "0xaffac0599e1f31AB3e2d78ECc8861b91BC70f66c",
     "keeperHubWalletAddress": "0xaffac0599e1f31ab3e2d78ecc8861b91bc70f66c",
     "tradeWorkflowId": "uhba6vvwtv4ocm3zxp2dh",
     "reflectWorkflowId": "ign1jbh0d5wp2x7f6m0ik",
