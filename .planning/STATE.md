@@ -8,7 +8,7 @@
 
 **Core Value:** Anyone can open a trade row and understand exactly what the agent saw, what it decided, why, whether it followed risk rules, what quote it received, how execution happened, where it settled, and how the result was broadcast — every link verifiable end-to-end.
 
-**Current Focus:** Phase 1 execution — Wave 2 adapter work, with 01-01 and 01-02 reconciled into native GSD state and 01-03 in progress.
+**Current Focus:** Phase 1 execution — Wave 2 continues with 01-04 next after completing 01-03 adapter and sidecar work.
 
 **Hackathon:** ETHGlobal OpenAgents 2026 — three load-bearing sponsors (0G Compute + Storage, KeeperHub, Gensyn AXL).
 
@@ -17,10 +17,10 @@
 | Field | Value |
 |-------|-------|
 | Phase | Phase 1 (execution in progress) |
-| Plan | `01-03` in progress; `01-01` and `01-02` complete |
-| Status | Phase 0 complete; Phase 1 Wave 1 complete, Wave 2 underway |
+| Plan | `01-04` next; `01-01` through `01-03` complete |
+| Status | Phase 0 complete; Phase 1 Wave 1 complete, Wave 2 partially complete |
 | Progress | `[==                  ]` 1/7 phases complete (14%) |
-| Last action | Reconciled native GSD execution state for Phase 1: added 01-01/01-02 summaries, marked Wave 1 complete, and continued 01-03 adapter work. |
+| Last action | Completed 01-03: limiter, compute adapter, storage adapter, and storage sidecar parity; next active plan is 01-04. |
 
 ## Phase Overview
 
@@ -43,7 +43,7 @@
 | Hard constraints validated | 10/10 |
 | Plans drafted | 15 |
 | Plans approved | 8 |
-| Plans complete | 10 |
+| Plans complete | 11 |
 
 ## Accumulated Context
 
@@ -102,8 +102,8 @@
 
 ### TODOs
 
-- Complete `01-03` Task 3: 0G storage adapter plus sidecar parity endpoints
 - Execute `01-04` through `01-06` under native GSD flow with microcommits and summaries
+- Confirm the runtime env surface now includes `OG_FLOW_ADDRESS` for direct 0G KV writes before 01-06/01-07 integration
 - Reach `01-07` checkpoint with a real Phase 1 verification surface and then review the entire phase
 
 ### Blockers
@@ -114,9 +114,9 @@ None.
 
 | Field | Value |
 |-------|-------|
-| Last command | Native GSD Phase 1 execution reconciliation + Wave 2 continuation (2026-05-02) |
-| Last context window | Reconciled 01-01 and 01-02 into native GSD summaries; 01-03 Tasks 1-2 already committed |
-| Next command | Finish 01-03 storage + sidecar task, then execute 01-04 in the same flow |
+| Last command | Completed native GSD execution for 01-03 and prepared handoff to 01-04 (2026-05-02) |
+| Last context window | 01-03 closed with summary and three task commits; next plan is execution adapters |
+| Next command | Execute 01-04 (Uniswap + KeeperHub adapters) in Wave 2 |
 | Files in active context | PROJECT.md, REQUIREMENTS.md, ROADMAP.md, STATE.md, `phases/01-single-agent-end-to-end/`, config.json, packages/adapters, apps/og-sidecar |
 
 ## Files
@@ -151,7 +151,8 @@ None.
 - `.planning/phases/01-single-agent-end-to-end/01-01-SUMMARY.md` — completed summary for 01-01
 - `.planning/phases/01-single-agent-end-to-end/01-02-PLAN.md` — Wave 1: API SQLite schema + internal events + activate/pause routes ✓
 - `.planning/phases/01-single-agent-end-to-end/01-02-SUMMARY.md` — completed summary for 01-02
-- `.planning/phases/01-single-agent-end-to-end/01-03-PLAN.md` — Wave 2: 0G adapters + token-bucket limiter (in progress)
+- `.planning/phases/01-single-agent-end-to-end/01-03-PLAN.md` — Wave 2: 0G adapters + token-bucket limiter ✓
+- `.planning/phases/01-single-agent-end-to-end/01-03-SUMMARY.md` — completed summary for 01-03
 - `.planning/phases/01-single-agent-end-to-end/01-04-PLAN.md` — Wave 2: Uniswap + KeeperHub adapters
 - `.planning/phases/01-single-agent-end-to-end/01-05-PLAN.md` — Wave 3: AgentRuntime FSM + HOLD/risk-block flows
 - `.planning/phases/01-single-agent-end-to-end/01-06-PLAN.md` — Wave 3: settlement + trade-record + audit-row persistence
