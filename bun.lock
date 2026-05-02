@@ -65,7 +65,9 @@
       "version": "0.0.0",
       "dependencies": {
         "@prima/adapters": "workspace:*",
+        "@prima/risk-engine": "workspace:*",
         "@prima/shared": "workspace:*",
+        "viem": "^2.48.4",
       },
     },
     "packages/learning-bus": {

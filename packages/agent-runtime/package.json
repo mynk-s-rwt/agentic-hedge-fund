@@ -9,7 +9,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@prima/risk-engine": "workspace:*",
     "@prima/shared": "workspace:*",
-    "@prima/adapters": "workspace:*"
+    "@prima/adapters": "workspace:*",
+    "viem": "^2.48.4"
   }
 }
