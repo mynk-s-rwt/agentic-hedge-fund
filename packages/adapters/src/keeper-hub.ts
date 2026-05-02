@@ -69,18 +69,10 @@ export class RealKeeperHubAdapter implements KeeperHubAdapter {
     input: Record<string, unknown>,
   ): Promise<KeeperHubTriggerResult> {
     const headers = await this.#getHeaders();
-    let response = await fetch(`${this.#apiUrl}/workflows/${workflowId}/execute`, {
-      method: 'POST',
-      headers,
-      body: JSON.stringify({ input }),
-    });
+    let response = await this.#postExecute(workflowId, headers, { input });
 
     if ((response.status === 400 || response.status === 422) && Object.keys(input).length === 0) {
-      response = await fetch(`${this.#apiUrl}/workflows/${workflowId}/execute`, {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({}),
-      });
+      response = await this.#postExecute(workflowId, headers, {});
     }
 
     const payload = await parseJsonResponse(response);
@@ -99,12 +91,9 @@ export class RealKeeperHubAdapter implements KeeperHubAdapter {
 
     let last: KeeperHubTriggerResult | null = null;
     while (Date.now() < deadline) {
-      const response = await fetch(
-        `${this.#apiUrl}/workflows/${workflowId}/executions/${runId}`,
-        { headers },
-      );
+      const response = await this.#getExecutionStatus(runId, workflowId, headers);
       const payload = await parseJsonResponse(response);
-      last = normalizeExecutionPayload(workflowId, payload);
+      last = normalizeExecutionPayload(workflowId, payload, runId);
       if (TERMINAL_STATUSES.has(last.status)) {
         return last;
       }
@@ -128,6 +117,40 @@ export class RealKeeperHubAdapter implements KeeperHubAdapter {
     const format = this.#forcedAuthFormat ?? this.#authFormat ?? (await this.#negotiateAuth());
     this.#authFormat = format;
     return buildHeaders(this.#apiKey, format);
+  }
+
+  async #postExecute(
+    workflowId: string,
+    headers: HeadersInit,
+    body: Record<string, unknown>,
+  ) {
+    const primary = await fetch(`${this.#apiUrl}/workflow/${workflowId}/execute`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(body),
+    });
+    if (primary.status !== 404) {
+      return primary;
+    }
+
+    return fetch(`${this.#apiUrl}/workflows/${workflowId}/execute`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(body),
+    });
+  }
+
+  async #getExecutionStatus(runId: string, workflowId: string, headers: HeadersInit) {
+    const primary = await fetch(`${this.#apiUrl}/workflows/executions/${runId}/status`, {
+      headers,
+    });
+    if (primary.status !== 404) {
+      return primary;
+    }
+
+    return fetch(`${this.#apiUrl}/workflows/${workflowId}/executions/${runId}`, {
+      headers,
+    });
   }
 
   async #negotiateAuth(): Promise<AuthFormat> {
@@ -226,6 +249,7 @@ async function parseJsonResponse(response: Response) {
 function normalizeExecutionPayload(
   workflowId: string,
   payload: Record<string, unknown>,
+  fallbackRunId?: string,
 ): KeeperHubTriggerResult {
   const execution = asRecord(payload.execution);
   const gas = asRecord(payload.gas);
@@ -234,6 +258,7 @@ function normalizeExecutionPayload(
     asString(payload.executionId) ??
     asString(payload.id) ??
     asString(execution?.id) ??
+    fallbackRunId ??
     'unknown';
   const rawStatus =
     asString(payload.status) ??
